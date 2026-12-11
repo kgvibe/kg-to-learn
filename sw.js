@@ -1,7 +1,7 @@
 /* Offline shell for the app. Network-first for pages so a new build lands; cache for offline. */
-const BUILD = '06f49f17e26f';
+const BUILD = '8bb3221c1222';
 const CACHE = 'kg-learn-' + BUILD;
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
+const ASSETS = ['./', './index.html', './audio.js', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   /* Wait in the wings: the page shows a one-tap update prompt instead of reloading mid-play. */

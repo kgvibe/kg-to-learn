@@ -369,6 +369,10 @@ img{max-width:100%}
 .install-hint{display:flex;flex-direction:column;gap:6px;margin:14px 6px 4px;padding:14px 16px;border-radius:18px;background:#FFF6E5;border:2px dashed #FFC93C;color:#5B4A38;font-size:16px;line-height:1.6;text-align:start}
 .install-hint b{font-size:17px;color:#3D2B1F}
 
+/* ---------- تحديث جديد ---------- */
+.update-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:9000;border:0;border-radius:999px;padding:14px 22px;font-family:inherit;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(180deg,#31C48D,#22A06B);box-shadow:0 6px 0 #1B7F55,0 12px 24px rgba(27,127,85,.35);cursor:pointer}
+.update-pill:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #1B7F55}
+
 </style>
 </head>
 <body>
@@ -1741,9 +1745,46 @@ const SECTIONS = [
 
 </script>
 <script>
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-}
+(function () {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  var reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  function showUpdate(reg) {
+    if (document.querySelector('.update-pill')) return;
+    var b = document.createElement('button');
+    b.className = 'update-pill';
+    b.type = 'button';
+    b.textContent = 'فيه تحديث جديد، دوس هنا';
+    b.addEventListener('click', function () {
+      b.textContent = 'بنجهّز التحديث…';
+      var w = reg.waiting || reg.installing;
+      if (w) w.postMessage({ type: 'SKIP_WAITING' });
+      setTimeout(function () { location.reload(); }, 1500);
+    });
+    document.body.appendChild(b);
+  }
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg);
+    reg.addEventListener('updatefound', function () {
+      var nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', function () {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(reg);
+      });
+    });
+    function check() {
+      if (document.visibilityState !== 'visible') return;
+      reg.update().catch(function () {});
+    }
+    window.addEventListener('load', function () { setTimeout(check, 1200); });
+    window.addEventListener('focus', check);
+    document.addEventListener('visibilitychange', check);
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>

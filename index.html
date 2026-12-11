@@ -361,6 +361,14 @@ img{max-width:100%}
 .parent-btn .hold-fill{position:absolute;inset:0;background:rgba(255,255,255,.62);transform:scaleX(0);transform-origin:right center;transition:transform .08s linear;pointer-events:none;border-radius:inherit}
 .parent-btn.holding{transform:scale(.97)}
 
+/* ---------- التثبيت ---------- */
+.install-row{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 4px;padding:0 6px}
+.btn-install{background:linear-gradient(180deg,#4C8DFF,#3B6FE0);color:#fff;box-shadow:0 6px 0 #2E57B4,0 10px 18px rgba(46,87,180,.28);font-size:19px;padding:16px 22px;min-height:60px}
+.btn-install:active{transform:translateY(3px);box-shadow:0 3px 0 #2E57B4}
+.install-note{font-size:14px;color:#6B5B4A;opacity:.85}
+.install-hint{display:flex;flex-direction:column;gap:6px;margin:14px 6px 4px;padding:14px 16px;border-radius:18px;background:#FFF6E5;border:2px dashed #FFC93C;color:#5B4A38;font-size:16px;line-height:1.6;text-align:start}
+.install-hint b{font-size:17px;color:#3D2B1F}
+
 </style>
 </head>
 <body>
@@ -639,7 +647,7 @@ const SECTIONS = [
   /* ---------- الحالة ---------- */
   const STORE_KEY = 'kgvibe.kids.v2';
   const SECTION_KEYS = SECTIONS.map(s => s.k);
-  const freshState = () => ({ stars: {}, seen: {}, glevels: {}, sound: true, level: 0 });
+  const freshState = () => ({ stars: {}, seen: {}, glevels: {}, sound: true, level: 0, installed: 0 });
   let state = freshState();
 
   function loadState() {
@@ -853,8 +861,45 @@ const SECTIONS = [
           <div class="hero-mascot ${photoSrc() ? '' : 'bob'}">${photoSrc() ? `<img src="${photoSrc()}" alt="">` : LOGO}</div>
         </div>
       </div>
+      ${installBlock()}
       ${blocks}
     </div>`;
+  }
+
+  /* ---------- التثبيت على الشاشة الرئيسية ---------- */
+  let installEvt = null;
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const isInstalled = () => state.installed === 1 || isStandalone();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installEvt = e;
+    if (!isInstalled()) render();
+  });
+  window.addEventListener('appinstalled', () => {
+    installEvt = null;
+    state.installed = 1;
+    saveState();
+    render();
+  });
+
+  function installBlock() {
+    if (isInstalled()) return '';
+    if (installEvt) {
+      return `<div class="install-row">
+        <button class="btn btn-install" data-act="install">📲 نزّل التطبيق على جهازك</button>
+        <span class="install-note">يفتح من الشاشة الرئيسية زي أي تطبيق</span>
+      </div>`;
+    }
+    if (isIOS()) {
+      return `<div class="install-hint">
+        <b>تثبيت على الآيفون أو الآيباد</b>
+        <span>١) اضغط زر المشاركة ⬆️ فوق في سفاري</span>
+        <span>٢) اختار «إضافة إلى الشاشة الرئيسية»</span>
+      </div>`;
+    }
+    return '';
   }
 
   function sectionCount(k) {
@@ -1548,6 +1593,20 @@ const SECTIONS = [
     if (sec === 'en_letters' && idx !== undefined) markSeen('en_letters', idx);
     if (sec === 'ar_numbers' && idx !== undefined) markSeen('ar_numbers', idx);
     if (sec === 'en_numbers' && idx !== undefined) markSeen('en_numbers', idx);
+    autoSayCard(sec, idx);
+  }
+
+  /* أول ما الطفل يفتح الحرف أو الرقم، الصوت يتشغّل مرة واحدة. زر «اسمع» يفضل للتكرار. */
+  let autoSaidKey = '';
+  function autoSayCard(sec, idx) {
+    if (idx === undefined) return;
+    if (['ar_letters', 'tashkeel', 'en_letters', 'ar_numbers', 'en_numbers'].indexOf(sec) < 0) return;
+    const key = sec + ':' + idx;
+    if (autoSaidKey === key) return;
+    autoSaidKey = key;
+    const btn = document.querySelector('.detail .actions [data-act="say"], .detail .actions [data-act="say-en"]');
+    if (!btn || !btn.dataset.say) return;
+    say(btn.dataset.say, btn.dataset.act === 'say-en' ? { lang: 'en' } : undefined);
   }
 
   function markSeen(sec, i) {
@@ -1618,6 +1677,17 @@ const SECTIONS = [
       openParentsPanel(); render(); toast('تم مسح الصورة');
     }
     else if (a === 'say-en') { sfx.tap(); say(act.dataset.say, { lang: 'en' }); }
+    else if (a === 'install') {
+      sfx.tap();
+      const ev = installEvt;
+      if (!ev) { render(); return; }
+      installEvt = null;
+      try { ev.prompt(); } catch (e) {}
+      Promise.resolve(ev.userChoice).then((res) => {
+        if (res && res.outcome === 'accepted') { state.installed = 1; saveState(); }
+        render();
+      }).catch(() => { render(); });
+    }
     else if (a === 'close-game') {
       const l = $('[data-layer="game"]'); if (l) l.remove();
       const lang = game ? game.level.lang : 'ar';
@@ -1658,7 +1728,7 @@ const SECTIONS = [
   let greeted = false;
   const unlock = () => {
     userTouched = true;
-    if (!greeted) { greeted = true; setTimeout(() => say('أهلاً يا بطل'), 250); }
+    if (!greeted) { greeted = true; setTimeout(() => { if (!currentRoute()[0]) say('أهلاً يا بطل'); }, 250); }
     audioCtx();
     if (!voiceReady) pickVoices();
     if ('speechSynthesis' in window) {

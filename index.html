@@ -694,7 +694,6 @@ const STORY_VIDEOS = [
   { id: 'pP-uXbBGB7s', t: 'حكايات أمونة: قصة الحطاب', s: 231, g: 'values', lang: 'msa' },
   { id: 'PDjnoyxfV6E', t: 'سراج: رحلة إلى البر', s: 1074, g: 'long', lang: 'msa' },
   { id: 'h7UL_dTT0W0', t: 'سراج: مشروع البركان', s: 1047, g: 'long', lang: 'msa' },
-  { id: 'gSTESon1Nkc', t: 'سراج: الحشرة المضيئة', s: 843, g: 'long', lang: 'msa' },
   { id: 'Virg9xlx4M4', t: 'سراج: الزراعة المائية', s: 852, g: 'long', lang: 'msa' },
   { id: '8p3Kv4rgDHg', t: 'أهلاً سمسم: اللعب كفريق', s: 1562, g: 'long', lang: 'msa' },
   { id: 'M4l8zOVT6zw', t: 'أهلاً سمسم: بسمة ومعزوزة تساعدان النباتات', s: 1603, g: 'long', lang: 'msa' }
@@ -1243,7 +1242,7 @@ const SECTIONS = [
     }).join('');
     return `<div class="shell">${topbar()}${secHead('حكايات فيديو', '📖', '#/')}
       ${blocks}
-      <p class="note" style="margin-top:16px">الحكايات من يوتيوب — محتاجة نت، وبتفتح بمشغّل يوتيوب الرسمي.</p></div>`;
+      <p class="note" style="margin-top:16px">الحكايات من يوتيوب — محتاجة نت، وبتفتح بمشغّل يوتيوب الرسمي. ممكن يظهر إعلان من صاحب الفيديو قبل الحكاية أو في نصّها، وده مش من عندنا.</p></div>`;
   }
   function openStory(id) {
     const v = STORY_VIDEOS.find(x => x.id === id);
@@ -1876,7 +1875,7 @@ const SECTIONS = [
       <div class="prow"><span>الصوت</span><button class="switch ${state.sound ? 'on' : ''}" data-act="toggle-sound" aria-label="الصوت"></button></div>
       <div class="prow"><span>نجوم الطفل</span><b>${totalStars() + gameStars()} ⭐</b></div>
       <div class="prow"><span>تقدّم الطفل</span><button class="btn btn-ghost danger" data-act="reset" style="min-height:44px">تصفير</button></div>
-      <p style="text-align:start;line-height:1.6">التطبيق من غير إعلانات، ومن غير حساب، وبيشتغل من غير نت. كل حاجة عن الطفل بتتسجل على الجهاز بس، ومفيش أي بيانات بتطلع منه.</p>
+      <p style="text-align:start;line-height:1.6">التطبيق من غير حساب، وبيشتغل من غير نت. إحنا مش بنحط أي إعلانات، لكن الحكايات اللي جاية من يوتيوب ممكن يظهر فيها إعلان من صاحب الفيديو نفسه، وده بره إيدنا. كل حاجة عن الطفل بتتسجل على الجهاز بس، ومفيش أي بيانات بتطلع منه.</p>
       <p style="text-align:start;line-height:1.6">عشان تقفل التطبيق: اقفل التاب أو البراوزر من فوق.</p>
       <button class="btn btn-ghost" data-act="close-parent">قفل</button>
     </div>`);

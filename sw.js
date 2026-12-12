@@ -1,5 +1,5 @@
 /* Offline shell for the app. Network-first for pages so a new build lands; cache for offline. */
-const BUILD = '9762b307bf59';
+const BUILD = '7441e4980995';
 const CACHE = 'kg-learn-' + BUILD;
 const ASSETS = ['./', './index.html', './audio.js', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 

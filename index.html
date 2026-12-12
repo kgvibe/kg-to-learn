@@ -544,6 +544,22 @@ img{max-width:100%}
   .pc-play,.pn-go{width:58px;height:58px}
 }
 
+/* ===== توسيع الألعاب ===== */
+.gc-dots{gap:3px;flex-wrap:wrap;max-width:100%}
+.gc-dots i{width:6px;height:6px}
+.sz-row{display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:110px;flex-wrap:nowrap}
+.sz-slot{display:grid;place-items:center;border-radius:12px;border:3px dashed #DCE7E0;padding:2px}
+.sz-slot.filled{border-color:transparent;background:#F1F7F3}
+.sz-pool{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px;min-height:96px}
+.sz-item{padding:3px;border-radius:12px;line-height:0;transition:transform .12s}
+.sz-item:active{transform:scale(.94)}
+.sz-item.bad{animation:shake .35s}
+.odd-letter{font-size:clamp(34px,7vw,46px);font-weight:800;line-height:1}
+
+/* ===== صور الألعاب على الكروت ===== */
+.gc-art{width:clamp(58px,15vw,70px);height:clamp(58px,15vw,70px);display:block;margin-bottom:6px}
+.gamecard{min-height:158px}
+
 </style>
 </head>
 <body>
@@ -854,7 +870,7 @@ const PATH_LEVELS = [
   { s: 'ar',    code: 'L2', name: 'أول صوت',        icon: '👂', key: 'ar:letters:2', act: { kind: 'game', lang: 'ar', gk: 'letters', tier: 2 } },
   { s: 'ar',    code: 'L4', name: 'التشكيل',        icon: 'بَ', key: 'ar:letters:4', act: { kind: 'game', lang: 'ar', gk: 'letters', tier: 4 } },
   { s: 'math',  code: 'L1', name: 'العدّ',          icon: '🔢', key: 'ar:numbers:0', act: { kind: 'game', lang: 'ar', gk: 'numbers', tier: 0 } },
-  { s: 'math',  code: 'L2', name: 'شوف وعدّ',       icon: '👀', key: '',             act: { kind: 'look' } },
+  { s: 'math',  code: 'L2', name: 'شوف بسرعة',      icon: '👀', key: '',             act: { kind: 'look' } },
   { s: 'math',  code: 'L3', name: 'الترتيب',        icon: '🪜', key: 'ar:order:0',   act: { kind: 'game', lang: 'ar', gk: 'order', tier: 0 } },
   { s: 'math',  code: 'L4', name: 'الأشكال والنمط', icon: '🔷', key: 'ar:pattern:0', act: { kind: 'game', lang: 'ar', gk: 'pattern', tier: 0 } },
   { s: 'en',    code: 'L3', name: 'English letters', icon: 'A',  key: 'en:letters:0', act: { kind: 'game', lang: 'en', gk: 'letters', tier: 0 } },
@@ -872,6 +888,31 @@ const TEST_MAP = {
         5: ['math', 'L1'], 6: ['math', 'L1'], 7: ['logic', 'L1'], 8: ['math', 'L4'] },
   en: { 0: ['en', 'L3'], 1: ['en', 'L3'], 2: ['en', 'L3'], 3: ['en', 'L4'], 4: ['en', 'L4'],
         5: ['en', 'L2'], 6: ['en', 'L2'], 7: ['en', 'L2'], 8: ['en', 'L2'], 9: ['en', 'L4'] }
+};
+
+/* ===== صور الألعاب على الكروت =====
+   كل صورة scene صغير ٩٦×٩٦ مرسوم بـ SVG، عشان الطفل اللي ما بيقراش يعرف اللعبة من الشكل. */
+const GAME_ART = {
+  fish:    { bg: '#DFF3FB', svg: '<path d="M22 6v18" stroke="#B08A63" stroke-width="4" stroke-linecap="round"/><path d="M22 24a9 9 0 0 0 9 9" fill="none" stroke="#B08A63" stroke-width="4" stroke-linecap="round"/><ellipse cx="46" cy="62" rx="24" ry="16" fill="#FF9F45"/><path d="M70 62l16-12v24z" fill="#FF9F45"/><circle cx="36" cy="57" r="3.4" fill="#3D2B1F"/><path d="M40 70q7 5 14 0" fill="none" stroke="#E07A2A" stroke-width="3" stroke-linecap="round"/>' },
+  balloon: { bg: '#FFE6EF', svg: '<ellipse cx="38" cy="40" rx="20" ry="24" fill="#FF7A5C"/><path d="M38 64l-4 6h8z" fill="#FF7A5C"/><path d="M38 70q6 8-2 14" fill="none" stroke="#B08A63" stroke-width="3" stroke-linecap="round"/><ellipse cx="68" cy="34" rx="15" ry="18" fill="#4C8DFF"/><path d="M68 52l-3 5h6z" fill="#4C8DFF"/><path d="M68 57q6 8-2 13" fill="none" stroke="#B08A63" stroke-width="3" stroke-linecap="round"/>' },
+  letters: { bg: '#FFE3DB', svg: '<text x="26" y="46" font-size="30" font-weight="800" fill="#FF7A5C" text-anchor="middle">أ</text><text x="56" y="46" font-size="26" font-weight="800" fill="#FF9F45" text-anchor="middle">ب</text><circle cx="44" cy="60" r="20" fill="none" stroke="#33423D" stroke-width="5" opacity=".8"/><path d="M58 74l14 14" stroke="#33423D" stroke-width="6" stroke-linecap="round" opacity=".8"/>' },
+  tashk:   { bg: '#FFEBD6', svg: '<text x="48" y="70" font-size="52" font-weight="800" fill="#FF9F45" text-anchor="middle">بَ</text><path d="M16 22h64" stroke="#FFC93C" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 8"/>' },
+  first:   { bg: '#EDE3FF', svg: '<text x="30" y="62" font-size="40" font-weight="800" fill="#7B4BC9" text-anchor="middle">ب</text><circle cx="68" cy="58" r="13" fill="#E64980"/><path d="M68 45c0-5 5-7 9-7-1 5-4 8-9 7z" fill="#31C48D"/><path d="M68 45v-4" stroke="#31C48D" stroke-width="3" stroke-linecap="round"/>' },
+  numbers: { bg: '#DAF7EC', svg: '<text x="48" y="64" font-size="46" font-weight="800" fill="#31C48D" text-anchor="middle">٣</text><circle cx="30" cy="78" r="5" fill="#31C48D"/><circle cx="48" cy="78" r="5" fill="#31C48D"/><circle cx="66" cy="78" r="5" fill="#31C48D"/>' },
+  look:    { bg: '#DAF7EC', svg: '<rect x="18" y="18" width="60" height="60" rx="14" fill="#fff" stroke="#31C48D" stroke-width="4"/><circle cx="34" cy="34" r="6.5" fill="#33423D"/><circle cx="62" cy="34" r="6.5" fill="#33423D"/><circle cx="48" cy="48" r="6.5" fill="#33423D"/><circle cx="34" cy="62" r="6.5" fill="#33423D"/><circle cx="62" cy="62" r="6.5" fill="#33423D"/>' },
+  colors:  { bg: '#FFF0D6', svg: '<circle cx="34" cy="34" r="15" fill="#FF7A5C"/><circle cx="64" cy="34" r="15" fill="#4C8DFF"/><circle cx="34" cy="64" r="15" fill="#31C48D"/><circle cx="64" cy="64" r="15" fill="#FFC93C"/>' },
+  shapes:  { bg: '#DEEBFF', svg: '<path d="M30 22l18 30H12z" fill="#FF7A5C"/><rect x="50" y="24" width="32" height="32" rx="6" fill="#4C8DFF"/><circle cx="34" cy="68" r="16" fill="#31C48D"/>' },
+  animals: { bg: '#FFF0D6', svg: '<circle cx="48" cy="52" r="24" fill="#F5A623"/><path d="M30 32l4 14 10-6z" fill="#F5A623"/><path d="M66 32l-4 14-10-6z" fill="#F5A623"/><circle cx="40" cy="50" r="3.6" fill="#3D2B1F"/><circle cx="56" cy="50" r="3.6" fill="#3D2B1F"/><path d="M44 60q4 4 8 0" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>' },
+  sort:    { bg: '#DAF7EC', svg: '<path d="M18 44h60l-8 34H26z" fill="#FFC93C"/><path d="M34 44a14 14 0 0 1 28 0" fill="none" stroke="#FF9F45" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="60" r="6" fill="#FF7A5C"/><circle cx="58" cy="60" r="6" fill="#4C8DFF"/>' },
+  odd:     { bg: '#EDE3FF', svg: '<circle cx="26" cy="34" r="10" fill="#7B4BC9"/><circle cx="52" cy="34" r="10" fill="#7B4BC9"/><circle cx="26" cy="62" r="10" fill="#7B4BC9"/><circle cx="52" cy="62" r="10" fill="#7B4BC9"/><path d="M78 22l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#F59F00"/>' },
+  oddl:    { bg: '#FFE3DB', svg: '<text x="30" y="44" font-size="24" font-weight="800" fill="#FF7A5C" text-anchor="middle">ب</text><text x="62" y="44" font-size="24" font-weight="800" fill="#FF7A5C" text-anchor="middle">ت</text><text x="30" y="76" font-size="24" font-weight="800" fill="#FF7A5C" text-anchor="middle">ث</text><text x="62" y="76" font-size="24" font-weight="800" fill="#4C8DFF" text-anchor="middle">م</text>' },
+  pattern: { bg: '#EDE3FF', svg: '<rect x="12" y="30" width="16" height="16" rx="5" fill="#7B4BC9"/><circle cx="40" cy="38" r="8" fill="#F59F00"/><rect x="50" y="30" width="16" height="16" rx="5" fill="#7B4BC9"/><rect x="12" y="54" width="16" height="16" rx="5" fill="#7B4BC9"/><circle cx="40" cy="62" r="8" fill="#F59F00"/><rect x="50" y="54" width="16" height="16" rx="5" fill="none" stroke="#7B4BC9" stroke-width="3" stroke-dasharray="4 4"/>' },
+  memory:  { bg: '#EDE3FF', svg: '<rect x="14" y="26" width="30" height="44" rx="8" fill="#fff" stroke="#7B4BC9" stroke-width="3"/><text x="29" y="56" font-size="20" font-weight="800" fill="#7B4BC9" text-anchor="middle">؟</text><rect x="52" y="26" width="30" height="44" rx="8" fill="#fff" stroke="#7B4BC9" stroke-width="3"/><text x="67" y="56" font-size="20" font-weight="800" fill="#7B4BC9" text-anchor="middle">؟</text>' },
+  pair:    { bg: '#DEEBFF', svg: '<rect x="12" y="26" width="32" height="44" rx="8" fill="#fff" stroke="#4C8DFF" stroke-width="3"/><text x="28" y="58" font-size="24" font-weight="800" fill="#4C8DFF" text-anchor="middle">أ</text><rect x="52" y="26" width="32" height="44" rx="8" fill="#fff" stroke="#4C8DFF" stroke-width="3"/><circle cx="68" cy="52" r="11" fill="#E64980"/><path d="M68 41c0-5 5-6 8-6-1 5-3 7-8 6z" fill="#31C48D"/>' },
+  order:   { bg: '#FFF3D6', svg: '<rect x="12" y="62" width="22" height="22" rx="6" fill="#F59F00"/><rect x="36" y="46" width="22" height="38" rx="6" fill="#FFB020"/><rect x="60" y="30" width="22" height="54" rx="6" fill="#FFC93C"/><text x="23" y="78" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">١</text><text x="47" y="62" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">٢</text><text x="71" y="46" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">٣</text>' },
+  size:    { bg: '#FFF3D6', svg: '<circle cx="26" cy="68" r="10" fill="#F59F00"/><circle cx="46" cy="62" r="15" fill="#FFB020"/><circle cx="70" cy="52" r="21" fill="#FFC93C"/>' },
+  trace:   { bg: '#DAF7EC', svg: '<path d="M16 78C40 78 56 62 56 34" fill="none" stroke="#31C48D" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 10"/><path d="M62 12l14 22-24 6z" fill="#FF7A5C"/><circle cx="60" cy="40" r="4" fill="#FF7A5C"/>' },
+  mix:     { bg: '#EDE3FF', svg: '<rect x="18" y="18" width="28" height="28" rx="8" fill="#FF7A5C"/><rect x="50" y="18" width="28" height="28" rx="8" fill="#4C8DFF"/><rect x="18" y="50" width="28" height="28" rx="8" fill="#31C48D"/><rect x="50" y="50" width="28" height="28" rx="8" fill="#FFC93C"/>' }
 };
 
 /* ===== كيجي فيب — منطق التطبيق ===== */
@@ -1160,8 +1201,8 @@ const TEST_MAP = {
       case 'videos': return `${VIDEOS.length} فيديو`;
       case 'bedtime': return `${VIDEOS.filter(v => v.bedtime).length} حكاية`;
       case 'stories': return `${STORY_VIDEOS.length} حكاية`;
-      case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من ${GAME_LIST.ar.length * 8}`;
-      case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من ${GAME_LIST.en.length * 8}`;
+      case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من ${GAME_LIST.ar.length * GAME_LEVELS}`;
+      case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من ${GAME_LIST.en.length * GAME_LEVELS}`;
       case 'test_ar': return '١٠ أسئلة';
       case 'test_en': return '10 questions';
       case 'test': return state.level ? `مستواك ${state.level}` : '١٠ أسئلة';
@@ -1411,61 +1452,86 @@ const TEST_MAP = {
 
   /* ---------- الألعاب ----------
      كل لعبة = طريقة لعب واحدة، وجواها ٥ مستويات. القايمة قصيرة، والتنوّع في الميكانيكا نفسها. */
+  /* ===== توسيع الألعاب: ١٢ مستوى و٢٠ لعبة ===== */
+  const TIERS12 = spec => Array.from({ length: 12 }, () => spec);
+  const IDX12 = p => Array.from({ length: 12 }, (_, i) => p + i);
   const GAME_LIST = {
     ar: [
-      { k: 'fish',    name: 'صيد الحروف',      icon: '🎣', kind: 'fish',    skill: 'حروف',    tiers: ['letters','letters','letters','letters','letters','letters','letters','letters'] },
-      { k: 'balloon', name: 'بالونة الحروف',   icon: '🎈', kind: 'balloon', skill: 'حروف',    tiers: ['letters','letters','letters','letters','letters','letters','letters','letters'] },
-      { k: 'letters', name: 'الحروف والتشكيل', icon: '🔍', kind: 'quiz',    skill: 'قراءة',   tiers: ['letters','letters','first','letters','tashkeel','mixed_ar','tashkeel','mixed_ar'] },
-      { k: 'numbers', name: 'الأرقام والعد',   icon: '🔢', kind: 'quiz',    skill: 'حساب',    tiers: ['numbers','numbers','numbers','numbers','numbers','numbers','numbers','numbers'] },
-      { k: 'colors',  name: 'الألوان والأشكال', icon: '🎨', kind: 'quiz',   skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','shapes'] },
-      { k: 'animals', name: 'الحيوانات',       icon: '🐾', kind: 'quiz',    skill: 'معرفة',   tiers: ['animals','animals','animals','animals','animals','animals','animals','animals'] },
-      { k: 'sort',    name: 'صنّف واختار',     icon: '🧺', kind: 'match',   skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','colors'] },
-      { k: 'odd',     name: 'مين الغريب؟',     icon: '🕵️', kind: 'odd',    skill: 'تمييز',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] },
-      { k: 'pattern', name: 'كمّل النمط',      icon: '🧩', kind: 'pattern', skill: 'تسلسل',   tiers: ['p0','p1','p2','p3','p4','p5','p6','p7'] },
-      { k: 'memory',  name: 'الذاكرة',         icon: '🧠', kind: 'memory',  skill: 'ذاكرة',   tiers: ['m0','m1','m2','m3','m4','m5','m6','m7'] },
-      { k: 'order',   name: 'الترتيب',         icon: '🪜', kind: 'order',   skill: 'ترتيب',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] }
+      { k: 'fish',    name: 'صيد الحروف',      icon: '🎣', art: 'fish',    kind: 'fish',    skill: 'حروف',    tiers: TIERS12('letters') },
+      { k: 'balloon', name: 'بالونة الحروف',   icon: '🎈', art: 'balloon', kind: 'balloon', skill: 'حروف',    tiers: TIERS12('letters') },
+      { k: 'letters', name: 'الحروف وأصواتها', icon: '🔍', art: 'letters', kind: 'quiz',    skill: 'قراءة',   tiers: ['letters','letters','first','letters','mixed_l','letters','first','mixed_l','mixed_l','first','mixed_l','mixed_l'] },
+      { k: 'tashk',   name: 'الحروف بالتشكيل', icon: 'بَ', art: 'tashk',   kind: 'quiz',    skill: 'تشكيل',   tiers: TIERS12('tashkeel') },
+      { k: 'first',   name: 'أول حرف',         icon: '👂', art: 'first',   kind: 'quiz',    skill: 'أصوات',   tiers: TIERS12('first') },
+      { k: 'numbers', name: 'العدّ',            icon: '🔢', art: 'numbers', kind: 'quiz',    skill: 'حساب',    tiers: TIERS12('numbers') },
+      { k: 'look',    name: 'شوف بسرعة',       icon: '👀', art: 'look',    kind: 'look',    skill: 'حساب',    tiers: IDX12('k') },
+      { k: 'colors',  name: 'الألوان والأشكال', icon: '🎨', art: 'colors',  kind: 'quiz',    skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','shapes','colors','shapes','colors','shapes'] },
+      { k: 'shapes',  name: 'الأشكال',         icon: '🔷', art: 'shapes',  kind: 'quiz',    skill: 'ملاحظة',  tiers: TIERS12('shapes') },
+      { k: 'animals', name: 'الحيوانات',       icon: '🐾', art: 'animals', kind: 'quiz',    skill: 'معرفة',   tiers: TIERS12('animals') },
+      { k: 'sort',    name: 'صنّف واختار',     icon: '🧺', art: 'sort',    kind: 'match',   skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','colors','shapes','colors','shapes','shapes'] },
+      { k: 'odd',     name: 'مين الغريب؟',     icon: '🕵️', art: 'odd',     kind: 'odd',     skill: 'تمييز',   tiers: IDX12('o') },
+      { k: 'oddl',    name: 'الحرف الغريب',    icon: '🔤', art: 'oddl',    kind: 'odd',     skill: 'حروف',    tiers: IDX12('l') },
+      { k: 'pattern', name: 'كمّل النمط',      icon: '🧩', art: 'pattern', kind: 'pattern', skill: 'تسلسل',   tiers: IDX12('p') },
+      { k: 'memory',  name: 'الذاكرة',         icon: '🧠', art: 'memory',  kind: 'memory',  skill: 'ذاكرة',   tiers: IDX12('m') },
+      { k: 'pair',    name: 'حرف وصورته',      icon: '🖼️', art: 'pair',    kind: 'pair',    skill: 'ذاكرة',   tiers: IDX12('q') },
+      { k: 'order',   name: 'الترتيب',         icon: '🪜', art: 'order',   kind: 'order',   skill: 'ترتيب',   tiers: IDX12('r') },
+      { k: 'size',    name: 'كبّر وصغّر',      icon: '📏', art: 'size',    kind: 'size',    skill: 'ترتيب',   tiers: IDX12('s') },
+      { k: 'trace',   name: 'خطوط بإيدك',      icon: '✏️', art: 'trace',   kind: 'trace',   skill: 'إيد',     tiers: IDX12('t') },
+      { k: 'mix',     name: 'كل حاجة مع بعض',  icon: '🎲', art: 'mix',     kind: 'quiz',    skill: 'تحدي',    tiers: TIERS12('mix') }
     ],
     en: [
-      { k: 'fish',    name: 'Letter fishing',  icon: '🎣', kind: 'fish',    skill: 'letters', tiers: ['en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters'] },
-      { k: 'balloon', name: 'Letter balloons', icon: '🎈', kind: 'balloon', skill: 'letters', tiers: ['en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters'] },
-      { k: 'letters', name: 'Letters & words', icon: '🔍', kind: 'quiz',    skill: 'reading', tiers: ['en_letters','en_words','en_first','en_letters','en_words','en_first','en_words','en_letters'] },
-      { k: 'numbers', name: 'Numbers & counting', icon: '🔢', kind: 'quiz', skill: 'maths',   tiers: ['en_numbers','en_count','en_numbers','en_count','en_numbers','en_count','en_numbers','en_count'] },
-      { k: 'odd',     name: 'Odd one out',     icon: '🕵️', kind: 'odd',    skill: 'thinking',tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] },
-      { k: 'pattern', name: 'Finish the pattern', icon: '🧩', kind: 'pattern', skill: 'pattern', tiers: ['p0','p1','p2','p3','p4','p5','p6','p7'] },
-      { k: 'memory',  name: 'Memory',          icon: '🧠', kind: 'memory',  skill: 'memory',  tiers: ['m0','m1','m2','m3','m4','m5','m6','m7'] },
-      { k: 'order',   name: 'Order',           icon: '🪜', kind: 'order',   skill: 'order',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] }
+      { k: 'fish',    name: 'Letter fishing',  icon: '🎣', art: 'fish',    kind: 'fish',    skill: 'letters', tiers: TIERS12('en_letters') },
+      { k: 'balloon', name: 'Letter balloons', icon: '🎈', art: 'balloon', kind: 'balloon', skill: 'letters', tiers: TIERS12('en_letters') },
+      { k: 'letters', name: 'Letters & words', icon: '🔍', art: 'letters', kind: 'quiz',    skill: 'reading', tiers: ['en_letters','en_words','en_first','en_letters','en_words','en_first','en_words','en_letters','en_words','en_first','en_words','en_letters'] },
+      { k: 'numbers', name: 'Numbers & counting', icon: '🔢', art: 'numbers', kind: 'quiz', skill: 'maths',   tiers: ['en_numbers','en_count','en_numbers','en_count','en_numbers','en_count','en_numbers','en_count','en_numbers','en_count','en_numbers','en_count'] },
+      { k: 'odd',     name: 'Odd one out',     icon: '🕵️', art: 'odd',     kind: 'odd',     skill: 'thinking',tiers: IDX12('o') },
+      { k: 'pattern', name: 'Finish the pattern', icon: '🧩', art: 'pattern', kind: 'pattern', skill: 'pattern', tiers: IDX12('p') },
+      { k: 'memory',  name: 'Memory',          icon: '🧠', art: 'memory',  kind: 'memory',  skill: 'memory',  tiers: IDX12('m') },
+      { k: 'order',   name: 'Order',           icon: '🪜', art: 'order',   kind: 'order',   skill: 'order',   tiers: IDX12('r') },
+      { k: 'pair',    name: 'Letter and picture', icon: '🖼️', art: 'pair', kind: 'pair',    skill: 'memory',  tiers: IDX12('q') },
+      { k: 'size',    name: 'Big and small',   icon: '📏', art: 'size',    kind: 'size',    skill: 'order',   tiers: IDX12('s') },
+      { k: 'trace',   name: 'Draw the line',   icon: '✏️', art: 'trace',   kind: 'trace',   skill: 'hand',    tiers: IDX12('t') },
+      { k: 'mix',     name: 'A bit of everything', icon: '🎲', art: 'mix',  kind: 'quiz',    skill: 'challenge', tiers: TIERS12('mix') }
     ]
   };
+  const GAME_LEVELS = 12;
 
   function gameLevel(lang, gk, tier) {
     const list = GAME_LIST[lang] || GAME_LIST.ar;
     const g = list.find(x => x.k === gk) || list[0];
-    const t = Math.max(0, Math.min(7, tier | 0));
+    const t = Math.max(0, Math.min(GAME_LEVELS - 1, tier | 0));
     return {
       lang, game: g.k, kind: g.kind, spec: g.tiers[t], tier: t, gi: list.indexOf(g),
-      name: g.name, icon: g.icon, total: 8,
+      name: g.name, icon: g.icon, art: g.art, total: GAME_LEVELS,
       key: lang + ':' + g.k + ':' + t,
       title: g.name + ' ' + (lang === 'ar' ? arDigits(t + 1) : (t + 1))
     };
   }
 
+
+  /* ===== صور الألعاب على الكروت ===== */
+  function gameArt(g) {
+    const a = GAME_ART[g.art] || GAME_ART.mix;
+    return '<svg class="gc-art" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="' + a.bg + '"/>' + a.svg + '</svg>';
+  }
+
   function viewGames(lang) {
     const list = GAME_LIST[lang] || GAME_LIST.ar;
     const cards = list.map(g => {
-      const done = [0,1,2,3,4,5,6,7].filter(t => state.glevels[lang + ':' + g.k + ':' + t]).length;
-      const next = Math.min(7, done);
-      const dots = [0,1,2,3,4,5,6,7].map(t => `<i class="${t < done ? 'on' : ''}"></i>`).join('');
+      const lv = Array.from({ length: GAME_LEVELS }, (_, i) => i);
+      const done = lv.filter(t => state.glevels[lang + ':' + g.k + ':' + t]).length;
+      const next = Math.min(GAME_LEVELS - 1, done);
+      const dots = lv.map(t => `<i class="${t < done ? 'on' : ''}"></i>`).join('');
       return `<button class="gamecard${done ? ' played' : ''}" data-go="#/play/${lang}/${g.k}/${next}">
-        <span class="gc-ico">${g.icon}</span>
+        ${gameArt(g)}
         <span class="gc-name">${g.name}</span>
         <span class="gc-skill">${g.skill}</span>
         <span class="gc-dots">${dots}</span></button>`;
     }).join('');
-    const total = list.length * 8;
+    const total = list.length * GAME_LEVELS;
     const done = Object.keys(state.glevels).filter(x => x.indexOf(lang + ':') === 0).length;
     const note = lang === 'ar'
-      ? `${arDigits(list.length)} ألعاب، ${arDigits(total)} مستوى، و٩ طرق لعب مختلفة`
-      : `${list.length} games, ${total} levels, 9 different ways to play`;
+      ? `${arDigits(list.length)} لعبة، ${arDigits(total)} مستوى`
+      : `${list.length} games, ${total} levels`;
     return `<div class="shell">${topbar()}${secHead(lang === 'ar' ? 'ألعاب عربي' : 'Games English', lang === 'ar' ? '🎯' : '🎲', '#/')}
       <p class="note" style="margin-bottom:10px">${note}</p>
       <div class="games-list${lang === 'ar' ? '' : ' ltr'}">${cards}</div>
@@ -1485,11 +1551,15 @@ const TEST_MAP = {
     const opts = shuffle([it].concat(pickN(LETTERS, tier > 2 ? 3 : 2, it)));
     return { q: `فين ${it.name}؟`, speak: `فين ${it.name}؟`, opts: opts.map(o => ({ html: `<span>${o.l}</span>`, key: o.l })), answer: it.l };
   }
-  function qTashkeel() {
+  function qTashkeel(tier) {
     const it = TASHKEEL[rnd(TASHKEEL.length)];
     const h = HARAKAT[rnd(3)];
     const target = it.l + h;
     const others = shuffle(HARAKAT.filter(x => x !== h)).slice(0, 2).map(x => ({ html: `<span>${it.l}${x}</span>`, key: it.l + x }));
+    if ((tier || 0) >= 4) {
+      const other = pickN(TASHKEEL, 1, it)[0];
+      others.push({ html: `<span>${other.l}${h}</span>`, key: other.l + h });
+    }
     const opts = shuffle([{ html: `<span>${target}</span>`, key: target }].concat(others));
     const hname = h === 'َ' ? 'فتحة' : h === 'ِ' ? 'كسرة' : 'ضمة';
     return { q: `فين ${it.l} ${hname}؟`, speak: `فين ${target}؟`, opts, answer: target };
@@ -1587,7 +1657,7 @@ const TEST_MAP = {
     switch (L.spec) {
       case 'letters': return qLetters(L.tier);
       case 'first': return qFirstLetter();
-      case 'tashkeel': return qTashkeel();
+      case 'tashkeel': return qTashkeel(L.tier);
       case 'mixed_ar': return [qLetters, qFirstLetter, qTashkeel][rnd(3)](L.tier);
       case 'numbers': return qNumbers(L.tier);
       case 'colors': return qColors(L.tier);
@@ -1598,6 +1668,8 @@ const TEST_MAP = {
       case 'en_first': return qEnWords();
       case 'en_numbers': return qEnNumbers(L.tier);
       case 'en_count': return qEnCount(L.tier);
+      case 'mix': return [qLetters, qNumbers, qColors, qShapes, qAnimals, qFirstLetter, qTashkeel][rnd(7)](L.tier);
+      case 'mixed_l': return [qLetters, qFirstLetter][rnd(2)](L.tier);
       default: return qLetters(L.tier);
     }
   }
@@ -1617,6 +1689,10 @@ const TEST_MAP = {
     if (L.kind === 'match') { startMatch(L); return; }
     if (L.kind === 'odd') { startOdd(L); return; }
     if (L.kind === 'pattern') { startPattern(L); return; }
+    if (L.kind === 'pair') { startPair(L); return; }
+    if (L.kind === 'size') { startSize(L); return; }
+    if (L.kind === 'look') { startLook(L); return; }
+    if (L.kind === 'trace') { startTrace(L); return; }
     game = { kind: 'quiz', level: L, i: 0, total: 5, right: 0, locked: false };
     renderQuiz();
     say(game.current.speak, { lang: game.current.lang });
@@ -1751,17 +1827,20 @@ const TEST_MAP = {
   }
   function oddRound() {
     const L = game.level, t = L.tier;
+    const useLetters = (L.spec || '').charAt(0) === 'l';
     const useShapes = t >= 4;
-    const pool = useShapes ? SHAPES : COLORS;
+    const pool = useLetters ? LETTERS : (useShapes ? SHAPES : COLORS);
     const right = pool[rnd(pool.length)];
     const other = pickN(pool, 1, right)[0];
     const count = t < 3 ? 4 : t < 6 ? 6 : 8;
     const items = [];
     for (let i = 0; i < count - 1; i++) items.push({ o: right, odd: false });
     items.push({ o: other, odd: true });
-    const cell = o => useShapes
-      ? `<span class="mk-shape">${shapeSvg(o.id, '#4C8DFF')}</span>`
-      : `<span class="mk-dot" style="background:${o.hex}"></span>`;
+    const cell = o => useLetters
+      ? `<span class="odd-letter">${o.l}</span>`
+      : (useShapes
+        ? `<span class="mk-shape">${shapeSvg(o.id, '#4C8DFF')}</span>`
+        : `<span class="mk-dot" style="background:${o.hex}"></span>`);
     const btns = shuffle(items).map(it => `<button class="odd-item" data-odd="${it.odd ? 1 : 0}">${cell(it.o)}</button>`).join('');
     const cols = count === 4 ? 2 : count === 6 ? 3 : 4;
     const dots = Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.round ? 1 : .3}">⭐</span>`).join('');
@@ -1803,7 +1882,8 @@ const TEST_MAP = {
     let seq, answer, rule;
     if (t < 2) { seq = [a, b, a, b]; answer = a; rule = 'AB'; }
     else if (t < 5) { seq = [a, a, b, a, a]; answer = b; rule = 'AAB'; }
-    else { const c = pickN(pool, 1, a).filter(x => x !== b)[0]; seq = [a, b, c, a, b]; answer = c; rule = 'ABC'; }
+    else if (t < 9) { const c = pickN(pool, 1, a).filter(x => x !== b)[0]; seq = [a, b, c, a, b]; answer = c; rule = 'ABC'; }
+    else { const rest = pickN(pool, 2, a).filter(x => x !== b); const c = rest[0], d = rest[1]; seq = [a, b, c, d, a, b, c]; answer = d; rule = 'ABCD'; }
     const opts = shuffle([answer].concat(pickN(pool, t < 5 ? 1 : 2, answer)));
     const cell = o => useShapes
       ? `<span class="mk-shape">${shapeSvg(o.id, '#4C8DFF')}</span>`
@@ -1881,7 +1961,7 @@ const TEST_MAP = {
   /* ذاكرة: ٤ أزواج */
   function startMemory(L) {
     const pool = L.lang === 'ar' ? LETTERS.slice(0, 12) : EN_LETTERS.slice(0, 12);
-    const pairs = L.tier < 2 ? 4 : L.tier < 5 ? 5 : 6;
+    const pairs = L.tier < 2 ? 4 : L.tier < 5 ? 5 : L.tier < 9 ? 6 : 7;
     const picked = shuffle(pool).slice(0, pairs);
     const cards = shuffle(picked.concat(picked).map((it, i) => ({ it, id: i })));
     game = { kind: 'memory', level: L, cards, pairs, open: [], matched: 0, moves: 0, locked: false };
@@ -1935,7 +2015,7 @@ const TEST_MAP = {
   function nextOrderRound() {
     const t = game.level.tier;
     const start = rnd(20);
-    const len = t < 2 ? 4 : t < 4 ? 5 : 6;
+    const len = t < 2 ? 4 : t < 4 ? 5 : t < 8 ? 6 : 7;
     const items = [];
     for (let k = 0; k < len; k++) items.push(start + k + 1);
     if (t >= 6) items.reverse();
@@ -2105,6 +2185,108 @@ const TEST_MAP = {
   }
 
 
+
+  /* ===== توسيع الألعاب: محرّكات جديدة ===== */
+  /* حرف وصورته: ذاكرة بس النص حرف والنص التاني صورة الكلمة */
+  function startPair(L) {
+    const pool = L.lang === 'ar' ? LETTERS.slice(0, 14) : EN_LETTERS.slice(0, 14);
+    const pairs = L.tier < 3 ? 4 : L.tier < 7 ? 5 : 6;
+    const picked = shuffle(pool).slice(0, pairs);
+    const cards = [];
+    picked.forEach(it => { cards.push({ it: it, side: 'l', done: false }); cards.push({ it: it, side: 'e', done: false }); });
+    game = { kind: 'pair', level: L, cards: shuffle(cards), pairs: pairs, open: [], matched: 0, locked: false };
+    renderPair();
+  }
+  function renderPair() {
+    const cards = game.cards.map((c, i) => {
+      const isOpen = game.open.indexOf(i) >= 0 || c.done;
+      const face = c.side === 'l' ? `<span class="mg">${c.it.l}</span>` : `<span class="me">${c.it.emoji}</span>`;
+      return `<button class="mem-card${isOpen ? ' open' : ''}${c.done ? ' done' : ''}" data-pair="${i}">
+        <span class="mem-face mem-back">؟</span>
+        <span class="mem-face mem-front">${isOpen ? face : ''}</span></button>`;
+    }).join('');
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">${game.level.lang === 'ar' ? 'حرف وصورته' : 'Letter and picture'}</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="mem-grid">${cards}</div>
+      <div class="game-foot">${'⭐'.repeat(game.matched)}</div>`));
+    layer.querySelectorAll('[data-pair]').forEach(b => b.addEventListener('click', () => flipPair(+b.dataset.pair)));
+  }
+  function flipPair(i) {
+    if (!game || game.kind !== 'pair' || game.locked) return;
+    const c = game.cards[i];
+    if (c.done || game.open.indexOf(i) >= 0) return;
+    game.open.push(i);
+    sfx.tap();
+    renderPair();
+    if (game.open.length === 2) {
+      const a = game.cards[game.open[0]], b = game.cards[game.open[1]];
+      if (a.it.l === b.it.l && a.side !== b.side) {
+        a.done = true; b.done = true; game.matched++; game.open = [];
+        sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+        later(() => {
+          if (!game || game.kind !== 'pair') return;
+          if (game.matched >= game.pairs) finishLevel(); else renderPair();
+        }, 500);
+      } else {
+        game.locked = true;
+        later(() => { if (!game || game.kind !== 'pair') return; game.open = []; game.locked = false; renderPair(); }, 750);
+      }
+    }
+  }
+
+  /* كبّر وصغّر: رتّب الصور من الصغير للكبير */
+  const SIZE_EMOJI = ['🎈', '🐟', '🍎', '⭐', '🐥', '🌸', '🚗', '🐢', '🦋', '🍭'];
+  function startSize(L) {
+    game = { kind: 'size', level: L, round: 0, total: 3, right: 0, seq: [], placed: [], pool: [], em: '', locked: false };
+    sizeRound();
+  }
+  function sizeRound() {
+    const t = game.level.tier;
+    const n = t < 3 ? 3 : t < 8 ? 4 : 5;
+    const sizes = n === 3 ? [44, 66, 88] : n === 4 ? [40, 58, 76, 94] : [32, 44, 56, 68, 80];
+    game.em = SIZE_EMOJI[rnd(SIZE_EMOJI.length)];
+    game.seq = sizes.slice();
+    game.placed = [];
+    game.pool = shuffle(sizes.slice());
+    renderSize();
+  }
+  function renderSize() {
+    const lang = game.level.lang;
+    const slots = game.seq.map((s, i) => {
+      const v = game.placed[i];
+      return `<span class="sz-slot${v ? ' filled' : ''}" style="height:${s + 8}px;min-width:${s}px">${v ? `<span style="font-size:${v}px;line-height:1">${game.em}</span>` : ''}</span>`;
+    }).join('');
+    const pool = game.pool.filter(s => game.placed.indexOf(s) < 0)
+      .map(s => `<button class="sz-item" data-sz="${s}" aria-label="${s}"><span style="font-size:${s}px;line-height:1">${game.em}</span></button>`).join('');
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">${lang === 'ar' ? 'من الصغير للكبير' : 'Smallest to biggest'}</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="sz-row">${slots}</div>
+      <div class="sz-pool">${pool}</div>
+      <div class="game-foot">${Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.right ? 1 : .3}">⭐</span>`).join('')}</div>`));
+    layer.querySelectorAll('[data-sz]').forEach(b => b.addEventListener('click', () => pickSize(+b.dataset.sz)));
+  }
+  function pickSize(v) {
+    if (!game || game.kind !== 'size' || game.locked) return;
+    if (v === game.seq[game.placed.length]) {
+      game.placed.push(v);
+      sfx.tap();
+      if (game.placed.length === game.seq.length) {
+        game.right++; sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+        game.locked = true;
+        later(() => {
+          if (!game || game.kind !== 'size') return;
+          game.locked = false;
+          if (game.right >= game.total) finishLevel(); else sizeRound();
+        }, 750);
+      }
+      renderSize();
+    } else {
+      sfx.bad(); say(RETRY[rnd(RETRY.length)]);
+      const b = $('[data-sz="' + v + '"]');
+      if (b) { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 450); }
+    }
+  }
+
   /* ================= المسار: خريطة المنهج ================= */
   const PATH_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>';
 
@@ -2228,11 +2410,11 @@ const TEST_MAP = {
     </div></div>`);
   }
 
-  /* ---------- شوف وعدّ: عدّ من غير ما تعدّ (حساب L2) ---------- */
+  /* ---------- شوف بسرعة: عدّ من غير ما تعدّ (حساب L2) ---------- */
   const DICE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-  function startLook() {
+  function startLook(L) {
     gameSeq++;
-    game = { kind: 'look', level: { lang: 'ar', tier: 0, name: 'شوف وعدّ' }, round: 0, total: 5, locked: false };
+    game = { kind: 'look', level: L || { lang: 'ar', tier: 0, name: 'شوف بسرعة' }, round: 0, total: 5, locked: false };
     lookRound();
   }
   function lookRound() {
@@ -2241,11 +2423,11 @@ const TEST_MAP = {
     const cells = DICE[n].map(i => `<span class="look-dot" style="grid-row:${Math.floor(i / 3) + 1};grid-column:${(i % 3) + 1}"></span>`).join('');
     const opts = shuffle([n].concat(pickN([1, 2, 3, 4, 5, 6], 2, n)));
     const layer = mountGame(gameShell(`
-      <div class="game-top"><div class="game-q">كام؟</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="game-top"><div class="game-q">${game.level.lang === 'en' ? 'How many?' : 'كام؟'}</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
       <div class="look-stage"><div class="look-dice">${cells}</div></div>
       <div class="game-opts">${opts.map(v => `<button class="opt" data-look="${v}"><span>${v}</span></button>`).join('')}</div>
       <div class="game-foot">${Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.round ? 1 : .3}">⭐</span>`).join('')}</div>`));
-    sayClip('كام واحد؟', 'games_ar');
+    if (game.level.lang !== 'en') sayClip('كام واحد؟', 'games_ar');
     const dice = layer.querySelector('.look-dice');
     const optsEl = layer.querySelector('.game-opts');
     if (optsEl) optsEl.style.visibility = 'hidden';
@@ -2277,6 +2459,12 @@ const TEST_MAP = {
     { name: 'دايرة', circle: true },
     { name: 'علامة زائد', segs: [[[.32, .32], [.68, .68]], [[.68, .32], [.32, .68]]] }
   ];
+  const TRACE_SHAPES_EN = [
+    { name: 'A line down', segs: [[[.5, .12], [.5, .88]]] },
+    { name: 'A line across', segs: [[[.12, .5], [.88, .5]]] },
+    { name: 'A circle', circle: true },
+    { name: 'A cross', segs: [[[.32, .32], [.68, .68]], [[.68, .32], [.32, .68]]] }
+  ];
   function traceGuide(sh) {
     const pts = [];
     const line = (a, b) => { const n = 26; for (let i = 0; i <= n; i++) pts.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
@@ -2284,13 +2472,13 @@ const TEST_MAP = {
     else sh.segs.forEach(sg => line(sg[0], sg[1]));
     return pts;
   }
-  function startTrace() {
+  function startTrace(L) {
     gameSeq++;
-    game = { kind: 'trace', level: { lang: 'ar', tier: 0, name: 'خطوط بإيدك' }, i: 0, total: TRACE_SHAPES.length, locked: false };
+    game = { kind: 'trace', level: L || { lang: 'ar', tier: 0, name: 'خطوط بإيدك' }, i: 0, total: TRACE_SHAPES.length, locked: false };
     traceRound();
   }
   function traceRound() {
-    const sh = TRACE_SHAPES[game.i];
+    const sh = game.level.lang === 'en' ? TRACE_SHAPES_EN[game.i] : TRACE_SHAPES[game.i];
     const layer = mountGame(gameShell(`
       <div class="game-top"><div class="game-q">${sh.name}</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
       <div class="trace-wrap"><canvas class="trace-canvas"></canvas></div>

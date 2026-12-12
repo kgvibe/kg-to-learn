@@ -404,6 +404,23 @@ img{max-width:100%}
 @keyframes navBack{from{opacity:0;transform:translate3d(16px,0,0)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#app.nav-fwd,#app.nav-back{animation:none}}
 
+/* ---------- حكايات فيديو ---------- */
+.grid-story{display:grid;gap:clamp(10px,2vw,16px);grid-template-columns:repeat(2,1fr)}
+.scard{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.sthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;background:#EADFCF;padding:0}
+.sthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.splay{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#E64980;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.sdur{position:absolute;bottom:6px;inset-inline-end:8px;background:rgba(0,0,0,.62);color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700;direction:ltr}
+.slang{position:absolute;top:6px;inset-inline-start:8px;background:rgba(255,255,255,.92);color:var(--ink-soft);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+.stitle{font-size:clamp(14px,2.2vw,17px);font-weight:800;line-height:1.35}
+.syt{font-size:13px;font-weight:700;color:#3B7BEF;text-decoration:none}
+.more-btn{align-self:center;margin-top:12px;display:flex}
+.story-modal{width:min(94vw,760px);max-height:92dvh;overflow:auto}
+.story-modal .splayer{width:100%;aspect-ratio:16/9;min-width:200px;min-height:200px;border-radius:var(--radius-sm);overflow:hidden;background:#000}
+.story-modal .splayer iframe{width:100%;height:100%;border:0;display:block}
+.sfail{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#fff;background:#2b2b2b;padding:16px;font-size:15px;line-height:1.7}
+.sfail .syt{color:#9EC5FF}
+
 </style>
 </head>
 <body>
@@ -612,6 +629,36 @@ const VIDEOS = [
   { id: 'hTKr_bT_Ags', title: 'كدب على ماما وقالها خلّصت الواجب', kind: 'حكاية', bedtime: true },
 ];
 
+
+/* ١١) حكايات فيديو من يوتيوب — تشغيل من المشغّل الرسمي بس، من غير تحميل ولا إعادة رفع */
+const STORY_VIDEOS = [
+  { id: 'bklINQqsGto', t: 'احترام المدرس', s: 305, g: 'bedtime', lang: 'eg' },
+  { id: 'a1tsO6s6Wh4', t: 'نظافة اليدين', s: 254, g: 'bedtime', lang: 'eg' },
+  { id: '-UMeSHk2fP0', t: 'أسناني الجديدة', s: 359, g: 'bedtime', lang: 'eg' },
+  { id: 'OfMIkWr6LEM', t: 'تقدر تقول لأ', s: 263, g: 'bedtime', lang: 'eg' },
+  { id: 'gcpXOgxQ1v8', t: 'الأخوات مبيتخانقوش مع بعض', s: 249, g: 'bedtime', lang: 'eg' },
+  { id: 'dtU9GOEZAHY', t: 'حق الجيرة', s: 288, g: 'bedtime', lang: 'eg' },
+  { id: 'NTo1xeRUdgc', t: 'أول يوم في الحضانة', s: 251, g: 'bedtime', lang: 'eg' },
+  { id: 'curaE4XjF3g', t: 'لازم نزرع', s: 261, g: 'bedtime', lang: 'eg' },
+  { id: 'tr8B6XA0Mvk', t: 'انقذوا الغابة', s: 345, g: 'bedtime', lang: 'eg' },
+  { id: 'vMgOKucyDow', t: 'أنا عندي كتير', s: 296, g: 'bedtime', lang: 'eg' },
+  { id: 'jYTIzyPVJwg', t: 'مين صاحبي', s: 230, g: 'bedtime', lang: 'eg' },
+  { id: '8_KX79kcapM', t: 'حاسس بإيه؟', s: 262, g: 'bedtime', lang: 'eg' },
+  { id: 'FbeD01zMXJQ', t: 'أهلاً سمسم: جحا المزارع', s: 338, g: 'values', lang: 'msa' },
+  { id: 'pP-uXbBGB7s', t: 'حكايات أمونة: قصة الحطاب', s: 231, g: 'values', lang: 'msa' },
+  { id: 'PDjnoyxfV6E', t: 'سراج: رحلة إلى البر', s: 1074, g: 'long', lang: 'msa' },
+  { id: 'h7UL_dTT0W0', t: 'سراج: مشروع البركان', s: 1047, g: 'long', lang: 'msa' },
+  { id: 'gSTESon1Nkc', t: 'سراج: الحشرة المضيئة', s: 843, g: 'long', lang: 'msa' },
+  { id: 'Virg9xlx4M4', t: 'سراج: الزراعة المائية', s: 852, g: 'long', lang: 'msa' },
+  { id: '8p3Kv4rgDHg', t: 'أهلاً سمسم: اللعب كفريق', s: 1562, g: 'long', lang: 'msa' },
+  { id: 'M4l8zOVT6zw', t: 'أهلاً سمسم: بسمة ومعزوزة تساعدان النباتات', s: 1603, g: 'long', lang: 'msa' }
+];
+const STORY_GROUPS = [
+  { k: 'bedtime', name: 'حكايات قبل النوم' },
+  { k: 'values',  name: 'حكايات فيها درس' },
+  { k: 'long',    name: 'حلقات أطول لما يكبر' }
+];
+
 /* ١٠) خطة الألعاب: محرّكات حقيقية بتتولّد منها ٥٠ لعبة لكل لغة */
 const GAME_TOPICS_AR = [
   { k: 'letters',   name: 'الحروف' },
@@ -658,6 +705,7 @@ const SECTIONS = [
   { k: 'animals',     name: 'حيوانات بحروفها',  icon: '🦁', color: '#F5A623', soft: '#FFF0D6', group: 'تعلّم' },
   { k: 'videos',      name: 'مكتبة الفيديوهات', icon: '📺', color: '#9B6BFF', soft: '#EDE3FF', group: 'اتفرج' },
   { k: 'bedtime',     name: 'حكايات قبل النوم', icon: '🌙', color: '#5C7CFA', soft: '#E0E6FF', group: 'اتفرج' },
+  { k: 'stories',     name: 'حكايات فيديو',     icon: '📖', color: '#FF7A5C', soft: '#FFE3DB', group: 'اتفرج' },
   { k: 'games_ar',    name: 'ألعاب عربي',       icon: '🎯', color: '#E64980', soft: '#FFE0EB', group: 'العب' },
   { k: 'games_en',    name: 'Games English',    icon: '🎲', color: '#12B886', soft: '#D8F5EC', group: 'العب', ltr: true },
   { k: 'test',        name: 'اختبار المستوى',   icon: '🧠', color: '#F59F00', soft: '#FFF3D6', group: 'العب' }
@@ -943,6 +991,7 @@ const SECTIONS = [
       case 'animals': return `${seenIn('animals')} من ${ANIMALS_BY_LETTER.length}`;
       case 'videos': return `${VIDEOS.length} فيديو`;
       case 'bedtime': return `${VIDEOS.filter(v => v.bedtime).length} حكاية`;
+      case 'stories': return `${STORY_VIDEOS.length} حكاية`;
       case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من 50`;
       case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من 50`;
       case 'test': return state.level ? `مستواك ${state.level}` : '١٠ أسئلة';
@@ -1114,6 +1163,70 @@ const SECTIONS = [
       <div class="grid-stories">${videoCards(list)}</div>
       <p class="note" style="margin-top:16px">حكايات هادية قبل النوم — محتاجة نت.</p></div>`;
   }
+  /* ---------- حكايات فيديو (يوتيوب) ---------- */
+  const storyShown = {};
+  let currentStory = null;
+  function storyDur(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function storyCard(v) {
+    return `<article class="scard">
+      <button class="sthumb" data-story="${v.id}" aria-label="${v.t}">
+        <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" onerror="this.style.display='none'">
+        <span class="splay">▶</span>
+        <span class="sdur">${storyDur(v.s)}</span>
+        <span class="slang">${v.lang === 'eg' ? 'مصري' : 'فصحى'}</span>
+      </button>
+      <span class="stitle">${v.t}</span>
+      <a class="syt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">شاهده على يوتيوب</a>
+    </article>`;
+  }
+  function viewStories() {
+    const blocks = STORY_GROUPS.map(g => {
+      const list = STORY_VIDEOS.filter(v => v.g === g.k);
+      if (!list.length) return '';
+      const shown = storyShown[g.k] || 6;
+      const cards = list.slice(0, shown).map(storyCard).join('');
+      const more = list.length > shown
+        ? `<button class="btn btn-ghost more-btn" data-more="${g.k}">شوف كمان ${Math.min(6, list.length - shown)}</button>` : '';
+      return `<div class="group-block"><div class="group-label">${g.name}</div>
+        <div class="grid-story">${cards}</div>${more}</div>`;
+    }).join('');
+    return `<div class="shell">${topbar()}${secHead('حكايات فيديو', '📖', '#/')}
+      ${blocks}
+      <p class="note" style="margin-top:16px">الحكايات من يوتيوب — محتاجة نت، وبتفتح بمشغّل يوتيوب الرسمي.</p></div>`;
+  }
+  function openStory(id) {
+    const v = STORY_VIDEOS.find(x => x.id === id);
+    if (!v) return;
+    currentStory = id;
+    const layer = mountModal(`<div class="modal story-modal">
+      <div class="splayer"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
+        title="${v.t}" referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="ptitle">${v.t}</div>
+      <a class="syt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">مش شغال؟ شاهده على يوتيوب</a>
+      <button class="btn btn-ghost" data-act="close-story">قفل</button>
+    </div>`);
+    layer.addEventListener('click', (e) => {
+      if (e.target === layer) { currentStory = null; layer.remove(); }
+    });
+  }
+  window.addEventListener('message', (e) => {
+    let host = '';
+    try { host = new URL(e.origin).hostname; } catch (_) { return; }
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return;
+    let d = e.data;
+    try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (_) { return; }
+    if (!d || d.event !== 'onError') return;
+    const box = document.querySelector('.story-modal .splayer');
+    if (box && currentStory) {
+      box.innerHTML = '<div class="sfail">الفيديو مش متاح للتشغيل هنا.<br><a class="syt" href="https://www.youtube.com/watch?v=' +
+        currentStory + '" target="_blank" rel="noopener">شاهده على يوتيوب</a></div>';
+    }
+  });
+
   function viewWatch(id) {
     const v = VIDEOS.find(x => x.id === id) || VIDEOS[0];
     return `<div class="shell">${topbar()}${secHead(v.kind, '📺', '#/videos')}
@@ -1609,6 +1722,7 @@ const SECTIONS = [
     else if (sec === 'animals') html = viewAnimals();
     else if (sec === 'videos') html = viewVideos();
     else if (sec === 'bedtime') html = viewBedtime();
+    else if (sec === 'stories') html = viewStories();
     else if (sec === 'watch') html = viewWatch(p[1]);
     else if (sec === 'games_ar') html = viewGames('ar');
     else if (sec === 'games_en') html = viewGames('en');
@@ -1692,6 +1806,16 @@ const SECTIONS = [
   document.addEventListener('pointerleave', stopHold, true);
 
   document.addEventListener('click', e => {
+    const st = e.target.closest('[data-story]');
+    if (st) { sfx.tap(); openStory(st.dataset.story); return; }
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      sfx.tap();
+      const k = more.dataset.more;
+      storyShown[k] = (storyShown[k] || 6) + 6;
+      render();
+      return;
+    }
     const go = e.target.closest('[data-go]');
     if (go) {
       sfx.tap();
@@ -1712,6 +1836,7 @@ const SECTIONS = [
       openParentsPanel(); render(); toast('تم مسح الصورة');
     }
     else if (a === 'say-en') { sfx.tap(); say(act.dataset.say, { lang: 'en' }); }
+    else if (a === 'close-story') { const l = $('[data-layer="parent"]'); if (l) l.remove(); currentStory = null; }
     else if (a === 'install') {
       sfx.tap();
       const ev = installEvt;

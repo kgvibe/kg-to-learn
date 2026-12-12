@@ -495,6 +495,55 @@ img{max-width:100%}
 .result-card .actions{justify-content:center}
 .result-card .res-btn{min-width:clamp(180px,46vw,240px);min-height:clamp(58px,9vh,68px);font-size:clamp(19px,3.4vw,22px)}
 
+/* ===== المسار: خريطة المنهج ===== */
+.pcard{display:flex;align-items:center;gap:12px;background:linear-gradient(165deg,var(--soft,#EDF5EF),#fff);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin:clamp(10px,2vw,16px) 0;border:3px solid #fff}
+.pc-main{flex:1;display:flex;flex-direction:column;gap:3px;text-align:start;min-width:0}
+.pc-l{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.pc-row{display:flex;align-items:center;gap:10px}
+.pc-ico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--ac,#33423D);line-height:1;overflow:hidden}
+.pc-t{font-size:clamp(19px,2.6vw,23px);font-weight:800}
+.pc-sub{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.pc-play{flex:0 0 auto;width:66px;height:66px;border-radius:50%;background:linear-gradient(165deg,#9BE7C4,#31C48D);color:#0B3A2A;display:grid;place-items:center;box-shadow:0 8px 18px rgba(49,196,141,.32)}
+.pc-play:active{transform:translateY(3px)}
+.pnext{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:linear-gradient(165deg,var(--soft,#EDF5EF),#fff);border:3px solid #fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:clamp(10px,2vw,16px)}
+.pn-body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pn-l{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.pn-row{display:flex;align-items:center;gap:12px}
+.pn-ico{flex:0 0 auto;width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--ac,#33423D);line-height:1;overflow:hidden}
+.pn-t{font-size:clamp(22px,3.6vw,30px);font-weight:800}
+.pn-s{font-size:14px;font-weight:700;color:var(--ink-soft)}
+.pn-go{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:linear-gradient(165deg,#9BE7C4,#31C48D);color:#0B3A2A;display:grid;place-items:center;box-shadow:0 8px 18px rgba(49,196,141,.3)}
+.pnext.all{opacity:.92}
+.pstrand{background:#fff;border-radius:26px;padding:12px 14px;box-shadow:var(--shadow-sm);margin-bottom:10px}
+.psh{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.psicon{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:var(--soft,#EDF5EF);color:var(--ac,#33423D);display:grid;place-items:center;font-weight:800;font-size:19px;line-height:1}
+.psname{font-weight:800;font-size:16px}
+.pscount{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--ink-soft);background:var(--cream-2);border-radius:10px;padding:3px 8px;white-space:nowrap}
+.pstops{display:flex;gap:12px;flex-wrap:wrap}
+.pstop{position:relative;width:64px;height:64px;border-radius:50%;background:var(--soft,#EDF5EF);color:var(--ac,#33423D);display:grid;place-items:center;font-size:26px;font-weight:800;line-height:1;box-shadow:inset 0 0 0 3px rgba(51,66,61,.07);opacity:.55}
+.pstop .psn{position:absolute;bottom:3px;font-size:10px;font-weight:800;letter-spacing:.3px;color:var(--ink-soft)}
+.pstop.cur{opacity:1;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ac,#31C48D);animation:pbob 1.8s ease-in-out infinite}
+.pstop.done{opacity:1;background:var(--ac,#31C48D);color:#fff}
+.pstop.done .psn{color:rgba(255,255,255,.9)}
+.pstop:active{transform:scale(.95)}
+.done-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:78dvh}
+.done-star{font-size:clamp(84px,20vw,130px);line-height:1;animation:pbob 2.2s ease-in-out infinite}
+.done-h{font-size:clamp(24px,5vw,34px);font-weight:800;margin:0}
+.done-p{font-size:clamp(15px,2.4vw,19px);font-weight:700;color:var(--ink-soft);margin:0}
+.trace-wrap{display:flex;justify-content:center;align-items:center;padding:4px}
+.trace-canvas{background:#fff;border-radius:26px;box-shadow:inset 0 0 0 3px #E7EFE9;touch-action:none;display:block}
+.look-stage{display:flex;justify-content:center;align-items:center;min-height:clamp(150px,44vw,190px)}
+.look-dice{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;width:clamp(150px,44vw,190px);height:clamp(150px,44vw,190px);background:#fff;border-radius:26px;padding:12px;box-shadow:var(--shadow-sm);transition:opacity .22s ease}
+.look-dot{background:#33423D;border-radius:50%;width:100%;height:100%;align-self:center;justify-self:center}
+.look-dice.hide{opacity:0}
+[data-hold="more"]{position:relative;overflow:hidden}
+[data-hold="more"] .hold-fill{position:absolute;inset:0;transform-origin:right center;transform:scaleX(0);background:rgba(49,196,141,.28);pointer-events:none}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (max-width:400px){
+  .pstop{width:58px;height:58px;font-size:23px}
+  .pc-play,.pn-go{width:58px;height:58px}
+}
+
 </style>
 </head>
 <body>
@@ -785,6 +834,46 @@ const SECTIONS = [
   { k: 'test_en',     name: 'تحديد مستوى انجليزي', icon: '🎯', color: '#F59F00', soft: '#FFF3D6', group: 'العب', ltr: true }
 ];
 
+/* ===== المسار: خريطة المنهج (٧ سلاسل، ٣٧ مستوى) =====
+   بنسجّل هنا بس المستويات اللي وراها نشاط حقيقي في التطبيق.
+   المستويات اللي لسه مفيش ليها نشاط مش بتظهر في المسار خالص. */
+const PATH_TOTAL = 37;
+const PATH_STRANDS = [
+  { k: 'ar',    n: 1, name: 'عربي',        icon: 'أ',  color: '#FF7A5C', soft: '#FFE3DB' },
+  { k: 'math',  n: 2, name: 'حساب',        icon: '🔢', color: '#31C48D', soft: '#DAF7EC' },
+  { k: 'en',    n: 3, name: 'English',     icon: 'A',  color: '#4C8DFF', soft: '#DEEBFF' },
+  { k: 'faith', n: 4, name: 'تكوين مسيحي', icon: '🕊️', color: '#9B6BFF', soft: '#EDE3FF' },
+  { k: 'logic', n: 5, name: 'منطق وذاكرة', icon: '🧩', color: '#7B4BC9', soft: '#EDE3FF' },
+  { k: 'hand',  n: 6, name: 'مهارات اليد', icon: '✋', color: '#F59F00', soft: '#FFF3D6' },
+  { k: 'story', n: 7, name: 'حكايات وقيم', icon: '📖', color: '#E64980', soft: '#FFE0EB' }
+];
+
+/* act: game = مستوى موجود جوه الألعاب، look/trace = لعبة جديدة، link = قسم جاهز */
+const PATH_LEVELS = [
+  { s: 'ar',    code: 'L1', name: 'أسماء الحروف',   icon: 'أ',  key: 'ar:letters:0', act: { kind: 'game', lang: 'ar', gk: 'letters', tier: 0 } },
+  { s: 'ar',    code: 'L2', name: 'أول صوت',        icon: '👂', key: 'ar:letters:2', act: { kind: 'game', lang: 'ar', gk: 'letters', tier: 2 } },
+  { s: 'ar',    code: 'L4', name: 'التشكيل',        icon: 'بَ', key: 'ar:letters:4', act: { kind: 'game', lang: 'ar', gk: 'letters', tier: 4 } },
+  { s: 'math',  code: 'L1', name: 'العدّ',          icon: '🔢', key: 'ar:numbers:0', act: { kind: 'game', lang: 'ar', gk: 'numbers', tier: 0 } },
+  { s: 'math',  code: 'L2', name: 'شوف وعدّ',       icon: '👀', key: '',             act: { kind: 'look' } },
+  { s: 'math',  code: 'L3', name: 'الترتيب',        icon: '🪜', key: 'ar:order:0',   act: { kind: 'game', lang: 'ar', gk: 'order', tier: 0 } },
+  { s: 'math',  code: 'L4', name: 'الأشكال والنمط', icon: '🔷', key: 'ar:pattern:0', act: { kind: 'game', lang: 'ar', gk: 'pattern', tier: 0 } },
+  { s: 'en',    code: 'L3', name: 'English letters', icon: 'A',  key: 'en:letters:0', act: { kind: 'game', lang: 'en', gk: 'letters', tier: 0 } },
+  { s: 'en',    code: 'L4', name: 'First sound',     icon: '👂', key: 'en:letters:1', act: { kind: 'game', lang: 'en', gk: 'letters', tier: 1 } },
+  { s: 'logic', code: 'L1', name: 'صنّف',           icon: '🧺', key: 'ar:sort:0',    act: { kind: 'game', lang: 'ar', gk: 'sort', tier: 0 } },
+  { s: 'logic', code: 'L2', name: 'مين الغريب',     icon: '🕵️', key: 'ar:odd:0',     act: { kind: 'game', lang: 'ar', gk: 'odd', tier: 0 } },
+  { s: 'logic', code: 'L5', name: 'الذاكرة',        icon: '🧠', key: 'ar:memory:0',  act: { kind: 'game', lang: 'ar', gk: 'memory', tier: 0 } },
+  { s: 'hand',  code: 'L2', name: 'خطوط بإيدك',     icon: '✏️', key: '',             act: { kind: 'trace' } },
+  { s: 'story', code: 'L1', name: 'حكاية',          icon: '📖', key: '',             act: { kind: 'link', hash: '#/stories' } }
+];
+
+/* كل سؤال في اختبار المستوى بيخص مستوى في المنهج، عشان النتيجة تحدد مكان الطفل مش بس مجموعه */
+const TEST_MAP = {
+  ar: { 0: ['ar', 'L1'], 1: ['ar', 'L1'], 2: ['ar', 'L1'], 3: ['ar', 'L2'], 4: ['ar', 'L2'],
+        5: ['math', 'L1'], 6: ['math', 'L1'], 7: ['logic', 'L1'], 8: ['math', 'L4'] },
+  en: { 0: ['en', 'L3'], 1: ['en', 'L3'], 2: ['en', 'L3'], 3: ['en', 'L4'], 4: ['en', 'L4'],
+        5: ['en', 'L2'], 6: ['en', 'L2'], 7: ['en', 'L2'], 8: ['en', 'L2'], 9: ['en', 'L4'] }
+};
+
 /* ===== كيجي فيب — منطق التطبيق ===== */
 (function () {
   'use strict';
@@ -795,7 +884,7 @@ const SECTIONS = [
   /* ---------- الحالة ---------- */
   const STORE_KEY = 'kgvibe.kids.v2';
   const SECTION_KEYS = SECTIONS.map(s => s.k);
-  const freshState = () => ({ stars: {}, seen: {}, glevels: {}, sound: true, level: 0, installed: 0 });
+  const freshState = () => ({ stars: {}, seen: {}, glevels: {}, lv: {}, sess: null, sound: true, level: 0, installed: 0 });
   let state = freshState();
 
   function loadState() {
@@ -807,6 +896,8 @@ const SECTIONS = [
         state.stars = p.stars || {};
         state.seen = p.seen || {};
         state.glevels = {};
+        state.lv = p.lv || {};
+        state.sess = p.sess || null;
         const old = p.glevels || {};
         Object.keys(old).forEach(k => { if (/^(ar|en):[a-z]+:\d$/.test(k)) state.glevels[k] = old[k]; });
       }
@@ -1016,6 +1107,7 @@ const SECTIONS = [
           <div class="hero-mascot ${photoSrc() ? '' : 'bob'}">${photoSrc() ? `<img src="${photoSrc()}" alt="">` : LOGO}</div>
         </div>
       </div>
+      ${pathHomeCard()}
       ${installBlock()}
       ${blocks}
     </div>`;
@@ -1279,6 +1371,7 @@ const SECTIONS = [
     const v = STORY_VIDEOS.find(x => x.id === id);
     if (!v) return;
     currentStory = id;
+    if (typeof markPathStory === 'function') markPathStory();
     const layer = mountModal(`<div class="modal story-modal">
       <div class="splayer"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
         title="${v.t}" referrerpolicy="strict-origin-when-cross-origin"
@@ -1889,6 +1982,13 @@ const SECTIONS = [
   }
 
   function finishLevel() {
+    if (pathCtx) {
+      const pc = pathCtx; pathCtx = null;
+      const gl = $('[data-layer="game"]'); if (gl) gl.remove();
+      gameSeq++; game = null;
+      pathComplete(pc);
+      return;
+    }
     const L = game.level;
     const key = L.key || (L.lang + ':' + L.i);
     const gained = 1;
@@ -1912,7 +2012,7 @@ const SECTIONS = [
   };
   function startTest(lang) {
     const plan = TEST_PLAN[lang === 'en' ? 'en' : 'ar'];
-    testState = { lang: lang === 'en' ? 'en' : 'ar', plan, i: 0, total: 10, score: 0, tries: 0, locked: false };
+    testState = { lang: lang === 'en' ? 'en' : 'ar', plan, i: 0, total: 10, score: 0, tries: 0, res: [], locked: false };
     nextTestQuestion();
   }
   function nextTestQuestion() {
@@ -1938,6 +2038,7 @@ const SECTIONS = [
       btn.classList.add('good'); sfx.good(); starFly();
       say(PRAISE[rnd(PRAISE.length)]);
       if (st.tries === 0) st.score++;
+      st.res[st.i] = st.tries === 0 ? 1 : 0;
       st.i++;
       later(() => {
         st.locked = false;
@@ -1956,6 +2057,7 @@ const SECTIONS = [
       st.locked = true;
       const right = Array.from(document.querySelectorAll('.opt')).find(b => q.opts[+b.dataset.topt].key === q.answer);
       if (right) right.classList.add('show');
+      st.res[st.i] = 0;
       st.i++;
       later(() => {
         st.locked = false;
@@ -1971,6 +2073,8 @@ const SECTIONS = [
     const level = s <= 3 ? 1 : s <= 7 ? 2 : 3;
     state.level = level;
     state.stars['test'] = (state.stars['test'] || 0) + 1;
+    pathApplyTest(testState);
+    const startAt = pathNextAny();
     saveState();
     const layer = $('[data-layer="game"]'); if (layer) layer.remove();
     confetti(28); sfx.star();
@@ -1981,11 +2085,12 @@ const SECTIONS = [
       <div class="res-stars"><span>⭐</span><span>⭐</span></div>
       <div class="res-score" dir="ltr">${s} / ${testState.total}</div>
       <div class="res-msg">${ar ? msg : 'Level ' + level}</div>
+      ${ar && startAt ? `<div class="res-msg">من هنا نبدأ: ${startAt.name}</div>` : ''}
       <div class="actions"><button class="btn btn-game res-btn" data-act="close-result">${ar ? 'تمام' : 'Done'}</button></div>
     </div></div>`;
     mountGame(html);
     say('برافو');
-    setTimeout(() => { const b = $('[data-act="close-result"]'); if (b) b.addEventListener('click', () => { const l = $('[data-layer="result"]'); if (l) l.remove(); render(); }); }, 30);
+    setTimeout(() => { const b = $('[data-act="close-result"]'); if (b) b.addEventListener('click', () => { const l = $('[data-layer="result"]'); if (l) l.remove(); location.hash = '#/path'; }); }, 30);
   }
 
   function viewTestIntro(lang) {
@@ -1999,6 +2104,303 @@ const SECTIONS = [
       </div></div></div>`;
   }
 
+
+  /* ================= المسار: خريطة المنهج ================= */
+  const PATH_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>';
+
+  const pathStops = sk => PATH_LEVELS.filter(l => l.s === sk);
+  function pathMastered(l) { return !!(state.lv[l.s + ':' + l.code] || (l.key && state.glevels[l.key])); }
+  function pathNextIn(sk) { const a = pathStops(sk); for (let i = 0; i < a.length; i++) if (!pathMastered(a[i])) return a[i]; return null; }
+  function pathNextAny() { for (let i = 0; i < PATH_STRANDS.length; i++) { const l = pathNextIn(PATH_STRANDS[i].k); if (l) return l; } return null; }
+  function pathStrandOf(l) { return PATH_STRANDS.filter(s => s.k === l.s)[0] || PATH_STRANDS[0]; }
+  function pathDoneCount() { return PATH_LEVELS.filter(pathMastered).length; }
+  function sayClip(text, section) { if (AUDIO && AUDIO[text]) say(text, { section: section || 'ui' }); }
+
+  /* الجلسة: ٣ مستويات أو ٨ دقايق، وبعدها التطبيق يقف ويقول خلصنا */
+  const SESSION_MAX = 3, SESSION_MS = 8 * 60 * 1000, SESSION_GAP = 45 * 60 * 1000;
+  function sessNow() {
+    const day = new Date().toISOString().slice(0, 10);
+    const s = state.sess;
+    if (!s || s.day !== day || (Date.now() - (s.t || 0)) > SESSION_GAP) state.sess = { day: day, t0: Date.now(), t: Date.now(), n: 0 };
+    return state.sess;
+  }
+  function sessOver() { const s = sessNow(); return s.n >= SESSION_MAX || (Date.now() - s.t0) > SESSION_MS; }
+
+  function pathHomeCard() {
+    const nx = pathNextAny();
+    const done = pathDoneCount();
+    if (!nx) {
+      return `<div class="pcard" style="--ac:#31C48D;--soft:#DAF7EC">
+        <button class="pc-main" data-go="#/path"><span class="pc-l">المسار</span>
+        <span class="pc-row"><span class="pc-ico">🎉</span><span class="pc-t">خلصت اللي في التطبيق</span></span>
+        <span class="pc-sub">${arDigits(done)} من ${arDigits(PATH_LEVELS.length)}</span></button></div>`;
+    }
+    const st = pathStrandOf(nx);
+    return `<div class="pcard" style="--ac:${st.color};--soft:${st.soft}">
+      <button class="pc-main" data-go="#/path">
+        <span class="pc-l">اللي بعده</span>
+        <span class="pc-row"><span class="pc-ico">${nx.icon}</span><span class="pc-t">${nx.name}</span></span>
+        <span class="pc-sub">${st.name} · ${arDigits(done)} من ${arDigits(PATH_LEVELS.length)}</span>
+      </button>
+      <button class="pc-play" data-go="#/path/${nx.s}/${nx.code}" aria-label="ابدأ">${PATH_PLAY}</button></div>`;
+  }
+
+  function viewPath() {
+    const nx = pathNextAny();
+    let head;
+    if (nx) {
+      const st = pathStrandOf(nx);
+      head = `<button class="pnext" data-go="#/path/${nx.s}/${nx.code}" style="--ac:${st.color};--soft:${st.soft}">
+        <span class="pn-body"><span class="pn-l">اللي بعده</span>
+        <span class="pn-row"><span class="pn-ico">${nx.icon}</span><span class="pn-t">${nx.name}</span></span>
+        <span class="pn-s">${st.name}</span></span>
+        <span class="pn-go">${PATH_PLAY}</span></button>`;
+    } else {
+      head = `<div class="pnext all" style="--ac:#31C48D;--soft:#DAF7EC"><span class="pn-body"><span class="pn-l">المسار</span><span class="pn-t">خلصت اللي في التطبيق كله 🎉</span></span></div>`;
+    }
+    const rows = PATH_STRANDS.filter(s => pathStops(s.k).length).map(s => {
+      const stops = pathStops(s.k);
+      const cur = pathNextIn(s.k);
+      const doneN = stops.filter(pathMastered).length;
+      const dots = stops.map(l => {
+        const d = pathMastered(l);
+        const isCur = cur && cur.code === l.code;
+        return `<button class="pstop${d ? ' done' : ''}${isCur ? ' cur' : ''}" data-go="#/path/${s.k}/${l.code}" aria-label="${l.name}">
+          <span class="psi">${d ? '✓' : l.icon}</span><span class="psn">${l.code}</span></button>`;
+      }).join('');
+      return `<div class="pstrand" style="--ac:${s.color};--soft:${s.soft}">
+        <div class="psh"><span class="psicon">${s.icon}</span><span class="psname">${s.name}</span>
+        <span class="pscount">${arDigits(doneN)} من ${arDigits(stops.length)}</span></div>
+        <div class="pstops">${dots}</div></div>`;
+    }).join('');
+    return `<div class="shell">${topbar()}${secHead('المسار', '🗺️', '#/')}
+      ${head}
+      <div class="pstrands">${rows}</div>
+      <p class="note" style="margin-top:14px">المسار فيه ${arDigits(PATH_LEVELS.length)} مستوى جاهزين دلوقتي من ${arDigits(PATH_TOTAL)} في المنهج. الباقي بنجهّزه.</p></div>`;
+  }
+
+  function viewDone() {
+    const s = sessNow();
+    return `<div class="shell done-screen">${topbar()}
+      <div class="done-star">⭐</div>
+      <h2 class="done-h">برافو! خلصنا النهاردة</h2>
+      <p class="done-p">${arDigits(s.n)} مستويات النهاردة · ${arDigits(totalStars() + gameStars())} نجمة في المجموع</p>
+      <button class="btn btn-game" data-go="#/" style="min-width:220px">تمام</button>
+      <button class="btn btn-ghost" data-hold="more" style="min-width:220px">لو عايز كمان، اضغط مطول<span class="hold-fill"></span></button>
+    </div>`;
+  }
+
+  /* ---------- تشغيل مستوى من المسار ---------- */
+  let pathCtx = null;
+  let moreRAF = null;
+  function findPathLevel(sk, code) { return PATH_LEVELS.filter(l => l.s === sk && l.code === code)[0] || null; }
+  function markPathLevel(l) { if (!l) return; state.lv[l.s + ':' + l.code] = 1; saveState(); }
+  function markPathStory() { markPathLevel(PATH_LEVELS.filter(l => l.s === 'story' && l.code === 'L1')[0]); }
+
+  function startPathLevel(sk, code) {
+    const l = findPathLevel(sk, code);
+    if (!l) { location.hash = '#/path'; return; }
+    if (l.act.kind === 'game') { pathCtx = l; startLevel(l.act.lang, l.act.gk, l.act.tier); return; }
+    if (l.act.kind === 'link') { markPathLevel(l); location.hash = l.act.hash; return; }
+    if (l.act.kind === 'look') { pathCtx = l; startLook(); return; }
+    if (l.act.kind === 'trace') { pathCtx = l; startTrace(); return; }
+  }
+
+  function pathComplete(l) {
+    markPathLevel(l);
+    if (l.act.kind === 'game' && l.key) state.glevels[l.key] = Math.min(3, (state.glevels[l.key] || 0) + 1);
+    const s = sessNow(); s.n++; s.t = Date.now();
+    saveState();
+    confetti(26); sfx.star();
+    sayClip('برافو! كسبت نجمة');
+    if (sessOver()) { later(() => { location.hash = '#/done'; }, 1200); return; }
+    showLevelDone(l);
+  }
+
+  function showLevelDone(l) {
+    const nx = pathNextIn(l.s) || pathNextAny();
+    const next = nx ? `<button class="btn btn-game" data-go="#/path/${nx.s}/${nx.code}" style="min-width:200px">اللي بعده</button>` : '';
+    mountGame(`<div class="game-layer" data-layer="game"><div class="game-card result-card">
+      <div class="res-emoji">⭐</div>
+      <div class="res-score">${l.name}</div>
+      <div class="res-msg">خلصته يا بطل</div>
+      <div class="actions">${next}<button class="btn btn-ghost" data-go="#/path" style="min-width:200px">المسار</button></div>
+    </div></div>`);
+  }
+
+  /* ---------- شوف وعدّ: عدّ من غير ما تعدّ (حساب L2) ---------- */
+  const DICE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  function startLook() {
+    gameSeq++;
+    game = { kind: 'look', level: { lang: 'ar', tier: 0, name: 'شوف وعدّ' }, round: 0, total: 5, locked: false };
+    lookRound();
+  }
+  function lookRound() {
+    const n = 1 + rnd(game.round < 2 ? 3 : 5);
+    game.answer = n;
+    const cells = DICE[n].map(i => `<span class="look-dot" style="grid-row:${Math.floor(i / 3) + 1};grid-column:${(i % 3) + 1}"></span>`).join('');
+    const opts = shuffle([n].concat(pickN([1, 2, 3, 4, 5, 6], 2, n)));
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">كام؟</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="look-stage"><div class="look-dice">${cells}</div></div>
+      <div class="game-opts">${opts.map(v => `<button class="opt" data-look="${v}"><span>${v}</span></button>`).join('')}</div>
+      <div class="game-foot">${Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.round ? 1 : .3}">⭐</span>`).join('')}</div>`));
+    sayClip('كام واحد؟', 'games_ar');
+    const dice = layer.querySelector('.look-dice');
+    const optsEl = layer.querySelector('.game-opts');
+    if (optsEl) optsEl.style.visibility = 'hidden';
+    later(() => { if (dice) dice.classList.add('hide'); }, 1300);
+    later(() => { if (optsEl) optsEl.style.visibility = 'visible'; }, 1450);
+    layer.querySelectorAll('[data-look]').forEach(b => b.addEventListener('click', () => lookTap(b)));
+  }
+  function lookTap(btn) {
+    if (!game || game.kind !== 'look' || game.locked) return;
+    const v = +btn.dataset.look;
+    if (v === game.answer) {
+      btn.classList.add('good'); sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+      game.locked = true; game.round++;
+      later(() => {
+        if (!game || game.kind !== 'look') return;
+        game.locked = false;
+        if (game.round >= game.total) finishLevel(); else lookRound();
+      }, 900);
+    } else {
+      btn.classList.add('bad'); sfx.bad(); say(RETRY[rnd(RETRY.length)]);
+      setTimeout(() => btn.classList.remove('bad'), 450);
+    }
+  }
+
+  /* ---------- خطوط بإيدك: تتبّع بالإصبع (مهارات اليد L2) ---------- */
+  const TRACE_SHAPES = [
+    { name: 'خط واقف', segs: [[[.5, .12], [.5, .88]]] },
+    { name: 'خط نايم', segs: [[[.12, .5], [.88, .5]]] },
+    { name: 'دايرة', circle: true },
+    { name: 'علامة زائد', segs: [[[.32, .32], [.68, .68]], [[.68, .32], [.32, .68]]] }
+  ];
+  function traceGuide(sh) {
+    const pts = [];
+    const line = (a, b) => { const n = 26; for (let i = 0; i <= n; i++) pts.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
+    if (sh.circle) { const n = 44; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2 - Math.PI / 2; pts.push([.5 + Math.cos(t) * .3, .5 + Math.sin(t) * .3]); } }
+    else sh.segs.forEach(sg => line(sg[0], sg[1]));
+    return pts;
+  }
+  function startTrace() {
+    gameSeq++;
+    game = { kind: 'trace', level: { lang: 'ar', tier: 0, name: 'خطوط بإيدك' }, i: 0, total: TRACE_SHAPES.length, locked: false };
+    traceRound();
+  }
+  function traceRound() {
+    const sh = TRACE_SHAPES[game.i];
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">${sh.name}</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="trace-wrap"><canvas class="trace-canvas"></canvas></div>
+      <div class="game-foot">${Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.i ? 1 : .3}">⭐</span>`).join('')}</div>`));
+    const cv = layer.querySelector('.trace-canvas');
+    const wrap = layer.querySelector('.trace-wrap');
+    const size = Math.max(220, Math.min((wrap && wrap.clientWidth) || 300, 330));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr);
+    cv.style.width = size + 'px'; cv.style.height = size + 'px';
+    const ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const guide = traceGuide(sh).map(p => [p[0] * size, p[1] * size]);
+    let strokes = [], cur = null;
+    const dist = (a, b) => Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]));
+    function paint() {
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.setLineDash([9, 9]); ctx.lineWidth = 15; ctx.lineCap = 'round';
+      ctx.strokeStyle = '#DCE7E0';
+      ctx.beginPath();
+      guide.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.stroke(); ctx.restore();
+      ctx.fillStyle = '#31C48D';
+      ctx.beginPath(); ctx.arc(guide[0][0], guide[0][1], 10, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#FF7A5C'; ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach(st => {
+        if (st.length < 2) return;
+        ctx.beginPath(); st.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      });
+    }
+    paint();
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener('pointerdown', e => {
+      if (game.locked) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      cur = [pos(e)]; strokes.push(cur); paint();
+    });
+    let moves = 0;
+    cv.addEventListener('pointermove', e => {
+      if (!cur || game.locked) return;
+      const p = pos(e), l = cur[cur.length - 1];
+      if (dist(p, l) > 2) { cur.push(p); paint(); if (++moves % 3 === 0) traceCheck(false); }
+    });
+    cv.addEventListener('pointerup', () => { if (!cur) return; cur = null; traceCheck(true); });
+    cv.addEventListener('pointercancel', () => { cur = null; });
+    /* بنقيس التغطية على طول وإحنا بنرسم، مش بس لما الإصبع يتشال، عشان الطفل ما يحتاجش يرفع إيده بالظبط في الآخر */
+    function traceCheck(final) {
+      if (!game || game.kind !== 'trace' || game.locked) return;
+      const hit = guide.filter(g => strokes.some(st => st.some(p => dist(p, g) < 30))).length;
+      if (hit / guide.length >= 0.78) {
+        cur = null; game.locked = true;
+        sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+        game.i++;
+        later(() => {
+          if (!game || game.kind !== 'trace') return;
+          game.locked = false;
+          if (game.i >= game.total) finishLevel(); else traceRound();
+        }, 900);
+        return;
+      }
+      if (final) {
+        /* لو لسه بعيد عن الخط، نبدأ من الأول؛ لو عدّى نص الطريق (زي أول شرطة في الزائد) نسيبه يكمل */
+        if (hit / guide.length < 0.3) { strokes = []; moves = 0; paint(); }
+        sfx.bad(); say(RETRY[rnd(RETRY.length)]);
+      }
+    }
+  }
+
+  /* ---------- تحديد المكان من اختبار المستوى ---------- */
+  function pathApplyTest(st) {
+    const map = TEST_MAP[st.lang] || {};
+    const tally = {};
+    Object.keys(map).forEach(k => {
+      const idx = +k;
+      if (idx >= st.res.length) return;
+      const lv = map[k], key = lv[0] + ':' + lv[1];
+      if (!tally[key]) tally[key] = { ok: 0, n: 0, s: lv[0], code: lv[1] };
+      tally[key].n++;
+      if (st.res[idx] === 1) tally[key].ok++;
+    });
+    Object.keys(tally).forEach(k => {
+      const t = tally[k];
+      if (t.ok === t.n) state.lv[t.s + ':' + t.code] = 1;
+    });
+    saveState();
+  }
+
+  /* ضغط مطوّل على «عايز كمان» في شاشة نهاية الجلسة */
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-hold="more"]');
+    if (!b) return;
+    e.preventDefault();
+    const fill = b.querySelector('.hold-fill');
+    const t0 = performance.now();
+    const tick = () => {
+      const pr = Math.min(1, (performance.now() - t0) / 1400);
+      if (fill) fill.style.transform = 'scaleX(' + pr + ')';
+      if (pr >= 1) {
+        if (fill) fill.style.transform = 'scaleX(0)';
+        const s = sessNow(); s.n = 0; s.t0 = Date.now(); s.t = Date.now(); saveState();
+        sfx.tap(); location.hash = '#/path'; return;
+      }
+      moreRAF = requestAnimationFrame(tick);
+    };
+    moreRAF = requestAnimationFrame(tick);
+  });
+  document.addEventListener('pointerup', () => { if (moreRAF) { cancelAnimationFrame(moreRAF); moreRAF = null; } });
+  document.addEventListener('pointercancel', () => { if (moreRAF) { cancelAnimationFrame(moreRAF); moreRAF = null; } });
   /* ---------- للأهل ---------- */
   function openParents() {
     openParentsPanel();
@@ -2107,6 +2509,8 @@ const SECTIONS = [
     else if (sec === 'test') html = viewTestIntro('ar');
     else if (sec === 'test_ar') html = viewTestIntro('ar');
     else if (sec === 'test_en') html = viewTestIntro('en');
+    else if (sec === 'path') html = viewPath();
+    else if (sec === 'done') html = viewDone();
     else html = viewHome();
     app.innerHTML = html;
     const depth = (sec ? 1 : 0) + (idx !== undefined ? 1 : 0);
@@ -2115,6 +2519,7 @@ const SECTIONS = [
     window.scrollTo(0, 0);
 
     if (sec === 'play') startLevel(p[1] === 'en' ? 'en' : 'ar', p[2], +(p[3] || 0));
+    if (sec === 'path' && p[1] && p[2]) startPathLevel(p[1], p[2]);
     if (sec === 'ar_letters' && idx !== undefined) markSeen('ar_letters', idx);
     if (sec === 'tashkeel' && idx !== undefined) markSeen('tashkeel', idx);
     if (sec === 'en_letters' && idx !== undefined) markSeen('en_letters', idx);
@@ -2232,10 +2637,13 @@ const SECTIONS = [
       const lang = game ? game.level.lang : 'ar';
       gameSeq++;
       game = null;
-      if (currentRoute()[0] === 'play') backToGames(lang); else render();
+      pathCtx = null;
+      if (currentRoute()[0] === 'play') backToGames(lang);
+      else if (currentRoute()[0] === 'path') location.hash = '#/path';
+      else render();
     }
     else if (a === 'start-test') { sfx.tap(); startTest(act.dataset.lang || 'ar'); }
-    else if (a === 'close-result') { const l = $('[data-layer="result"]'); if (l) l.remove(); render(); }
+    else if (a === 'close-result') { const l = $('[data-layer="result"]'); if (l) l.remove(); if (location.hash === '#/path') render(); else location.hash = '#/path'; }
     else if (a === 'animal') {
       const an = ANIMALS_BY_LETTER[+act.dataset.i];
       sfx.tap();

@@ -486,6 +486,15 @@ img{max-width:100%}
 .pat-cell .mk-shape svg,.pat-opt .mk-shape svg{width:100%;height:100%;display:block}
 .pat-cell .mk-dot,.pat-opt .mk-dot{width:100%;height:100%;border-radius:50%}
 
+/* ===== شاشة نتيجة الاختبار ===== */
+.res-stars{display:flex;justify-content:center;gap:10px;font-size:clamp(34px,7vw,46px);line-height:1;animation:goodpulse .6s ease}
+.res-score{font-size:clamp(40px,9vw,60px);font-weight:900;text-align:center;color:var(--ink)}
+.res-msg{text-align:center;color:var(--ink-soft);font-weight:700;font-size:clamp(15px,2.4vw,18px)}
+.opt.hint{animation:shake .4s ease;border-color:#FFD27A}
+.opt.show{border-color:#31C48D;box-shadow:0 0 0 5px rgba(49,196,141,.18)}
+.result-card .actions{justify-content:center}
+.result-card .res-btn{min-width:clamp(180px,46vw,240px);min-height:clamp(58px,9vh,68px);font-size:clamp(19px,3.4vw,22px)}
+
 </style>
 </head>
 <body>
@@ -772,7 +781,8 @@ const SECTIONS = [
   { k: 'stories',     name: 'حكايات فيديو',     icon: '📖', color: '#FF7A5C', soft: '#FFE3DB', group: 'اتفرج' },
   { k: 'games_ar',    name: 'ألعاب عربي',       icon: '🎯', color: '#E64980', soft: '#FFE0EB', group: 'العب' },
   { k: 'games_en',    name: 'Games English',    icon: '🎲', color: '#12B886', soft: '#D8F5EC', group: 'العب', ltr: true },
-  { k: 'test',        name: 'اختبار المستوى',   icon: '🧠', color: '#F59F00', soft: '#FFF3D6', group: 'العب' }
+  { k: 'test_ar',     name: 'تحديد مستوى عربي', icon: '🧠', color: '#F59F00', soft: '#FFF3D6', group: 'العب' },
+  { k: 'test_en',     name: 'تحديد مستوى انجليزي', icon: '🎯', color: '#F59F00', soft: '#FFF3D6', group: 'العب', ltr: true }
 ];
 
 /* ===== كيجي فيب — منطق التطبيق ===== */
@@ -1060,6 +1070,8 @@ const SECTIONS = [
       case 'stories': return `${STORY_VIDEOS.length} حكاية`;
       case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من ${GAME_LIST.ar.length * 8}`;
       case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من ${GAME_LIST.en.length * 8}`;
+      case 'test_ar': return '١٠ أسئلة';
+      case 'test_en': return '10 questions';
       case 'test': return state.level ? `مستواك ${state.level}` : '١٠ أسئلة';
       default: return '';
     }
@@ -1894,39 +1906,69 @@ const SECTIONS = [
 
   /* ---------- اختبار المستوى ---------- */
   let testState = null;
-  function startTest() {
-    testState = { i: 0, total: 8, score: 0, locked: false };
+  const TEST_PLAN = {
+    ar: ['letters', 'letters', 'letters', 'first', 'first', 'numbers', 'numbers', 'colors', 'shapes', 'animals'],
+    en: ['en_letters', 'en_letters', 'en_letters', 'en_words', 'en_words', 'en_numbers', 'en_numbers', 'en_count', 'en_count', 'en_first']
+  };
+  function startTest(lang) {
+    const plan = TEST_PLAN[lang === 'en' ? 'en' : 'ar'];
+    testState = { lang: lang === 'en' ? 'en' : 'ar', plan, i: 0, total: 10, score: 0, tries: 0, locked: false };
     nextTestQuestion();
   }
   function nextTestQuestion() {
-    const tier = testState.i < 3 ? 0 : testState.i < 6 ? 1 : 2;
-    const q = makeQuestion({ topic: ['letters', 'numbers', 'colors', 'shapes', 'first', 'animals', 'en_letters', 'numbers'][testState.i % 8], tier, lang: 'ar' });
-    testState.q = q;
-    const opts = q.opts.map((o, i) => `<button class="opt" data-topt="${i}">${o.html}</button>`).join('');
+    const st = testState;
+    const tier = st.i < 3 ? 0 : st.i < 7 ? 1 : 2;
+    const q = makeQuestion({ topic: st.plan[st.i], tier, lang: st.lang });
+    st.q = q; st.tries = 0;
+    const opts = q.opts.map((o, i) => `<button class="opt" data-topt="${i}">${o.html}${o.label ? `<span class="olabel">${o.label}</span>` : ''}</button>`).join('');
     const layer = mountGame(gameShell(`
       <div class="game-top"><div class="game-q">${q.q}</div><button class="game-close" data-act="close-game">✕</button></div>
       ${q.head || ''}<div class="game-opts">${opts}</div>
-      <div class="game-foot">${Array.from({ length: testState.total }, (_, i) => `<span style="opacity:${i < testState.i ? 1 : .3}">⭐</span>`).join('')}</div>`));
+      <div class="game-foot">${Array.from({ length: st.total }, (_, i) => `<span style="opacity:${i < st.i ? 1 : .3}">⭐</span>`).join('')}</div>`));
     layer.querySelectorAll('[data-topt]').forEach(b => b.addEventListener('click', () => answerTest(b)));
-    say(q.speak, {lang:q.lang});
+    say(q.speak, { lang: q.lang });
   }
   function answerTest(btn) {
-    if (testState.locked) return;
-    const q = testState.q;
+    const st = testState;
+    if (!st || st.locked) return;
+    const q = st.q;
     const key = q.opts[+btn.dataset.topt].key;
-    testState.locked = true;
-    if (key === q.answer) { btn.classList.add('good'); sfx.good(); testState.score++; }
-    else { btn.classList.add('bad'); sfx.bad(); }
-    testState.i++;
-    setTimeout(() => {
-      testState.locked = false;
-      if (testState.i >= testState.total) finishTest();
-      else nextTestQuestion();
-    }, 900);
+    if (key === q.answer) {
+      st.locked = true;
+      btn.classList.add('good'); sfx.good(); starFly();
+      say(PRAISE[rnd(PRAISE.length)]);
+      if (st.tries === 0) st.score++;
+      st.i++;
+      later(() => {
+        st.locked = false;
+        if (st.i >= st.total) finishTest();
+        else nextTestQuestion();
+      }, 1000);
+      return;
+    }
+    /* إجابة غلط: مفيش صوت وحش ولا علامة حمرا — محاولة تانية بهدوء، وبعدها بنوريه الصح ونكمّل */
+    st.tries++;
+    if (st.tries < 2) {
+      btn.classList.add('hint'); sfx.tap();
+      say(RETRY[rnd(RETRY.length)]);
+      setTimeout(() => btn.classList.remove('hint'), 500);
+    } else {
+      st.locked = true;
+      const right = Array.from(document.querySelectorAll('.opt')).find(b => q.opts[+b.dataset.topt].key === q.answer);
+      if (right) right.classList.add('show');
+      st.i++;
+      later(() => {
+        st.locked = false;
+        if (st.i >= st.total) finishTest();
+        else nextTestQuestion();
+      }, 1400);
+    }
   }
   function finishTest() {
     const s = testState.score;
-    const level = s <= 2 ? 1 : s <= 5 ? 2 : 3;
+    const lang = testState.lang;
+    const ar = lang !== 'en';
+    const level = s <= 3 ? 1 : s <= 7 ? 2 : 3;
     state.level = level;
     state.stars['test'] = (state.stars['test'] || 0) + 1;
     saveState();
@@ -1936,24 +1978,24 @@ const SECTIONS = [
       : level === 2 ? 'مستوى حلو… نكمّل الحروف والأرقام للآخر'
         : 'مستوى ممتاز… نجرب الألعاب الأصعب';
     const html = `<div class="game-layer" data-layer="result"><div class="game-card result-card">
-      <div class="res-emoji">${level === 3 ? '🏆' : level === 2 ? '🌟' : '🌱'}</div>
-      <div class="res-score">${s} من ${testState.total}</div>
-      <div class="res-msg">${msg}</div>
-      <div class="actions"><button class="btn btn-game" data-act="close-result">تمام</button></div>
+      <div class="res-stars"><span>⭐</span><span>⭐</span></div>
+      <div class="res-score" dir="ltr">${s} / ${testState.total}</div>
+      <div class="res-msg">${ar ? msg : 'Level ' + level}</div>
+      <div class="actions"><button class="btn btn-game res-btn" data-act="close-result">${ar ? 'تمام' : 'Done'}</button></div>
     </div></div>`;
     mountGame(html);
-    say(msg);
-    testState = null;
-    if (location.hash === '#/test') location.hash = '#/'; else render();
+    say('برافو');
+    setTimeout(() => { const b = $('[data-act="close-result"]'); if (b) b.addEventListener('click', () => { const l = $('[data-layer="result"]'); if (l) l.remove(); render(); }); }, 30);
   }
 
-  function viewTestIntro() {
-    return `<div class="shell">${topbar()}${secHead('اختبار المستوى', '🧠', '#/')}
+  function viewTestIntro(lang) {
+    const ar = lang !== 'en';
+    return `<div class="shell">${topbar()}${secHead(ar ? 'تحديد مستوى عربي' : 'تحديد مستوى انجليزي', '🧠', '#/')}
       <div class="detail"><div class="bigcard" style="--soft:#FFF3D6;--accent:#F59F00;text-align:center">
         <div class="glyph" style="font-size:clamp(64px,12vw,96px)">🧠</div>
-        <div class="word-row" style="font-size:clamp(20px,3vw,28px)">٨ أسئلة سريعة نعرف منها من فين نبدأ</div>
-        ${state.level ? `<div class="digit-alt">مستواك الحالي ${state.level}</div>` : ''}
-        <div class="actions"><button class="btn btn-game" data-act="start-test">يلا نبدأ</button></div>
+        <div class="word-row" style="font-size:clamp(20px,3vw,28px)">${ar ? '١٠ أسئلة سريعة نعرف منها من فين نبدأ' : '10 quick questions'}</div>
+        ${state.level ? `<div class="digit-alt">${ar ? 'مستواك الحالي ' + state.level : 'level ' + state.level}</div>` : ''}
+        <div class="actions"><button class="btn btn-game" data-act="start-test" data-lang="${ar ? 'ar' : 'en'}">${ar ? 'يلا نبدأ' : "Let's start"}</button></div>
       </div></div></div>`;
   }
 
@@ -2044,6 +2086,8 @@ const SECTIONS = [
       const gl = $('[data-layer="game"]');
       if (gl) { gl.remove(); game = null; gameSeq++; }
     }
+    const rl = $('[data-layer="result"]');
+    if (rl) rl.remove();
     const idx = p[1] !== undefined ? +p[1] : undefined;
     let html;
     if (!sec) html = viewHome();
@@ -2060,7 +2104,9 @@ const SECTIONS = [
     else if (sec === 'games_ar') html = viewGames('ar');
     else if (sec === 'games_en') html = viewGames('en');
     else if (sec === 'play') html = viewGames(p[1]);
-    else if (sec === 'test') html = viewTestIntro();
+    else if (sec === 'test') html = viewTestIntro('ar');
+    else if (sec === 'test_ar') html = viewTestIntro('ar');
+    else if (sec === 'test_en') html = viewTestIntro('en');
     else html = viewHome();
     app.innerHTML = html;
     const depth = (sec ? 1 : 0) + (idx !== undefined ? 1 : 0);
@@ -2188,7 +2234,7 @@ const SECTIONS = [
       game = null;
       if (currentRoute()[0] === 'play') backToGames(lang); else render();
     }
-    else if (a === 'start-test') { sfx.tap(); startTest(); }
+    else if (a === 'start-test') { sfx.tap(); startTest(act.dataset.lang || 'ar'); }
     else if (a === 'close-result') { const l = $('[data-layer="result"]'); if (l) l.remove(); render(); }
     else if (a === 'animal') {
       const an = ANIMALS_BY_LETTER[+act.dataset.i];

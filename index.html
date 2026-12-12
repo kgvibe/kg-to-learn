@@ -28,16 +28,16 @@
 
 /* ===== كيجي فيب — تصميم التطبيق ===== */
 :root{
-  --cream:#FFF6E5;
-  --cream-2:#FFEBC7;
-  --ink:#3D2B1F;
-  --ink-soft:#7A6353;
+  --cream:#F9FBF7;
+  --cream-2:#EDF5EF;
+  --ink:#33423D;
+  --ink-soft:#6E827C;
   --white:#fff;
-  --shadow:0 10px 0 rgba(61,43,31,.10), 0 18px 30px rgba(61,43,31,.10);
-  --shadow-sm:0 6px 0 rgba(61,43,31,.10);
-  --radius:32px;
+  --shadow:0 10px 26px rgba(51,66,61,.10), 0 2px 0 rgba(51,66,61,.04);
+  --shadow-sm:0 5px 16px rgba(51,66,61,.09);
+  --radius:30px;
   --tap:76px;
-  --sky:#8FD3FF;
+  --sky:#A9D9F2;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -46,9 +46,9 @@ body{
   font-family:'Baloo Bhaijaan 2','KG Emoji',system-ui,-apple-system,'Segoe UI',sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(900px 520px at 85% -8%, #FFE9A8 0%, rgba(255,233,168,0) 62%),
-    radial-gradient(760px 520px at 8% 4%, #CDEEFF 0%, rgba(205,238,255,0) 60%),
-    radial-gradient(700px 600px at 50% 108%, #DDF6E4 0%, rgba(221,246,228,0) 60%),
+    radial-gradient(900px 520px at 85% -8%, #FBEBDD 0%, rgba(251,235,221,0) 62%),
+    radial-gradient(760px 520px at 8% 4%, #E2F0FA 0%, rgba(226,240,250,0) 60%),
+    radial-gradient(700px 600px at 50% 108%, #E3F3E9 0%, rgba(227,243,233,0) 60%),
     var(--cream);
   background-attachment:fixed;
   min-height:100dvh;
@@ -83,7 +83,7 @@ img{max-width:100%}
 /* ---------- الرئيسية ---------- */
 .hero{
   position:relative;overflow:hidden;border-radius:var(--radius);
-  background:linear-gradient(170deg,#BEE7FF 0%,#DFF3FF 45%,#FFF7E6 100%);
+  background:linear-gradient(170deg,#DDEEF9 0%,#EAF5F1 48%,#FBF0E6 100%);
   border:4px solid #fff;box-shadow:var(--shadow);
   padding:clamp(18px,3.2vw,34px);
   margin-bottom:clamp(14px,2.4vw,24px);
@@ -466,6 +466,25 @@ img{max-width:100%}
 .mk-shape svg{width:100%;height:100%;display:block}
 .mk-item.ok{background:#E9FBF2;border-color:#31C48D;animation:goodpulse .5s ease}
 .mk-item.no{animation:shake .4s ease;border-color:#FF7A5C}
+
+/* ===== مين الغريب؟ ===== */
+.odd-grid{display:grid;gap:clamp(10px,1.6vw,14px)}
+.odd-item{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:3px solid #fff;border-radius:24px;box-shadow:var(--shadow-sm);padding:10px}
+.odd-item:active{transform:translateY(3px)}
+.odd-item.ok{background:#E9FBF2;border-color:#31C48D;animation:goodpulse .5s ease}
+.odd-item.no{animation:shake .4s ease;border-color:#FF7A5C}
+
+/* ===== كمّل النمط ===== */
+.pat-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.pat-cell{display:flex;align-items:center;justify-content:center;width:clamp(44px,11vw,64px);height:clamp(44px,11vw,64px);background:#fff;border-radius:18px;border:3px solid #fff;box-shadow:var(--shadow-sm);padding:8px}
+.pat-q{background:#FFF3D6;border-color:#FFE0A3;color:#B07C12;font-weight:900;font-size:clamp(20px,4.6vw,26px)}
+.pat-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,14px)}
+.pat-opt{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:3px solid #fff;border-radius:24px;box-shadow:var(--shadow-sm);padding:10px}
+.pat-opt:active{transform:translateY(3px)}
+.pat-opt.ok{background:#E9FBF2;border-color:#31C48D;animation:goodpulse .5s ease}
+.pat-opt.no{animation:shake .4s ease;border-color:#FF7A5C}
+.pat-cell .mk-shape svg,.pat-opt .mk-shape svg{width:100%;height:100%;display:block}
+.pat-cell .mk-dot,.pat-opt .mk-dot{width:100%;height:100%;border-radius:50%}
 
 </style>
 </head>
@@ -1039,8 +1058,8 @@ const SECTIONS = [
       case 'videos': return `${VIDEOS.length} فيديو`;
       case 'bedtime': return `${VIDEOS.filter(v => v.bedtime).length} حكاية`;
       case 'stories': return `${STORY_VIDEOS.length} حكاية`;
-      case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من ${GAME_LIST.ar.length * 5}`;
-      case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من ${GAME_LIST.en.length * 5}`;
+      case 'games_ar': return `${Object.keys(state.glevels).filter(x => x.indexOf('ar:') === 0).length} من ${GAME_LIST.ar.length * 8}`;
+      case 'games_en': return `${Object.keys(state.glevels).filter(x => x.indexOf('en:') === 0).length} من ${GAME_LIST.en.length * 8}`;
       case 'test': return state.level ? `مستواك ${state.level}` : '١٠ أسئلة';
       default: return '';
     }
@@ -1289,33 +1308,37 @@ const SECTIONS = [
      كل لعبة = طريقة لعب واحدة، وجواها ٥ مستويات. القايمة قصيرة، والتنوّع في الميكانيكا نفسها. */
   const GAME_LIST = {
     ar: [
-      { k: 'fish',    name: 'صيد الحروف',      icon: '🎣', kind: 'fish',    skill: 'حروف',    tiers: ['letters', 'letters', 'letters', 'letters', 'letters'] },
-      { k: 'balloon', name: 'بالونة الحروف',   icon: '🎈', kind: 'balloon', skill: 'حروف',    tiers: ['letters', 'letters', 'letters', 'letters', 'letters'] },
-      { k: 'letters', name: 'الحروف والتشكيل', icon: '🔍', kind: 'quiz',    skill: 'قراءة',   tiers: ['letters', 'letters', 'first', 'tashkeel', 'mixed_ar'] },
-      { k: 'numbers', name: 'الأرقام والعد',   icon: '🔢', kind: 'quiz',    skill: 'حساب',    tiers: ['numbers', 'numbers', 'numbers', 'numbers', 'numbers'] },
-      { k: 'colors',  name: 'الألوان والأشكال', icon: '🎨', kind: 'quiz',   skill: 'ملاحظة',  tiers: ['colors', 'colors', 'shapes', 'colors', 'shapes'] },
-      { k: 'animals', name: 'الحيوانات',       icon: '🐾', kind: 'quiz',    skill: 'معرفة',   tiers: ['animals', 'animals', 'animals', 'animals', 'animals'] },
-      { k: 'sort',    name: 'صنّف واختار',     icon: '🧺', kind: 'match',   skill: 'ملاحظة',  tiers: ['colors', 'colors', 'shapes', 'colors', 'mixed'] },
-      { k: 'memory',  name: 'الذاكرة',         icon: '🧠', kind: 'memory',  skill: 'ذاكرة',   tiers: ['m0', 'm1', 'm2', 'm3', 'm4'] },
-      { k: 'order',   name: 'الترتيب',         icon: '🪜', kind: 'order',   skill: 'ترتيب',   tiers: ['o0', 'o1', 'o2', 'o3', 'o4'] }
+      { k: 'fish',    name: 'صيد الحروف',      icon: '🎣', kind: 'fish',    skill: 'حروف',    tiers: ['letters','letters','letters','letters','letters','letters','letters','letters'] },
+      { k: 'balloon', name: 'بالونة الحروف',   icon: '🎈', kind: 'balloon', skill: 'حروف',    tiers: ['letters','letters','letters','letters','letters','letters','letters','letters'] },
+      { k: 'letters', name: 'الحروف والتشكيل', icon: '🔍', kind: 'quiz',    skill: 'قراءة',   tiers: ['letters','letters','first','letters','tashkeel','mixed_ar','tashkeel','mixed_ar'] },
+      { k: 'numbers', name: 'الأرقام والعد',   icon: '🔢', kind: 'quiz',    skill: 'حساب',    tiers: ['numbers','numbers','numbers','numbers','numbers','numbers','numbers','numbers'] },
+      { k: 'colors',  name: 'الألوان والأشكال', icon: '🎨', kind: 'quiz',   skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','shapes'] },
+      { k: 'animals', name: 'الحيوانات',       icon: '🐾', kind: 'quiz',    skill: 'معرفة',   tiers: ['animals','animals','animals','animals','animals','animals','animals','animals'] },
+      { k: 'sort',    name: 'صنّف واختار',     icon: '🧺', kind: 'match',   skill: 'ملاحظة',  tiers: ['colors','colors','shapes','colors','shapes','colors','shapes','colors'] },
+      { k: 'odd',     name: 'مين الغريب؟',     icon: '🕵️', kind: 'odd',    skill: 'تمييز',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] },
+      { k: 'pattern', name: 'كمّل النمط',      icon: '🧩', kind: 'pattern', skill: 'تسلسل',   tiers: ['p0','p1','p2','p3','p4','p5','p6','p7'] },
+      { k: 'memory',  name: 'الذاكرة',         icon: '🧠', kind: 'memory',  skill: 'ذاكرة',   tiers: ['m0','m1','m2','m3','m4','m5','m6','m7'] },
+      { k: 'order',   name: 'الترتيب',         icon: '🪜', kind: 'order',   skill: 'ترتيب',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] }
     ],
     en: [
-      { k: 'fish',    name: 'Letter fishing',  icon: '🎣', kind: 'fish',    skill: 'letters', tiers: ['en_letters', 'en_letters', 'en_letters', 'en_letters', 'en_letters'] },
-      { k: 'balloon', name: 'Letter balloons', icon: '🎈', kind: 'balloon', skill: 'letters', tiers: ['en_letters', 'en_letters', 'en_letters', 'en_letters', 'en_letters'] },
-      { k: 'letters', name: 'Letters & words', icon: '🔍', kind: 'quiz',    skill: 'reading', tiers: ['en_letters', 'en_words', 'en_first', 'en_letters', 'en_words'] },
-      { k: 'numbers', name: 'Numbers & counting', icon: '🔢', kind: 'quiz', skill: 'maths',   tiers: ['en_numbers', 'en_count', 'en_numbers', 'en_count', 'en_numbers'] },
-      { k: 'memory',  name: 'Memory',          icon: '🧠', kind: 'memory',  skill: 'memory',  tiers: ['m0', 'm1', 'm2', 'm3', 'm4'] },
-      { k: 'order',   name: 'Order',           icon: '🪜', kind: 'order',   skill: 'order',   tiers: ['o0', 'o1', 'o2', 'o3', 'o4'] }
+      { k: 'fish',    name: 'Letter fishing',  icon: '🎣', kind: 'fish',    skill: 'letters', tiers: ['en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters'] },
+      { k: 'balloon', name: 'Letter balloons', icon: '🎈', kind: 'balloon', skill: 'letters', tiers: ['en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters','en_letters'] },
+      { k: 'letters', name: 'Letters & words', icon: '🔍', kind: 'quiz',    skill: 'reading', tiers: ['en_letters','en_words','en_first','en_letters','en_words','en_first','en_words','en_letters'] },
+      { k: 'numbers', name: 'Numbers & counting', icon: '🔢', kind: 'quiz', skill: 'maths',   tiers: ['en_numbers','en_count','en_numbers','en_count','en_numbers','en_count','en_numbers','en_count'] },
+      { k: 'odd',     name: 'Odd one out',     icon: '🕵️', kind: 'odd',    skill: 'thinking',tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] },
+      { k: 'pattern', name: 'Finish the pattern', icon: '🧩', kind: 'pattern', skill: 'pattern', tiers: ['p0','p1','p2','p3','p4','p5','p6','p7'] },
+      { k: 'memory',  name: 'Memory',          icon: '🧠', kind: 'memory',  skill: 'memory',  tiers: ['m0','m1','m2','m3','m4','m5','m6','m7'] },
+      { k: 'order',   name: 'Order',           icon: '🪜', kind: 'order',   skill: 'order',   tiers: ['o0','o1','o2','o3','o4','o5','o6','o7'] }
     ]
   };
 
   function gameLevel(lang, gk, tier) {
     const list = GAME_LIST[lang] || GAME_LIST.ar;
     const g = list.find(x => x.k === gk) || list[0];
-    const t = Math.max(0, Math.min(4, tier | 0));
+    const t = Math.max(0, Math.min(7, tier | 0));
     return {
       lang, game: g.k, kind: g.kind, spec: g.tiers[t], tier: t, gi: list.indexOf(g),
-      name: g.name, icon: g.icon, total: 5,
+      name: g.name, icon: g.icon, total: 8,
       key: lang + ':' + g.k + ':' + t,
       title: g.name + ' ' + (lang === 'ar' ? arDigits(t + 1) : (t + 1))
     };
@@ -1324,20 +1347,20 @@ const SECTIONS = [
   function viewGames(lang) {
     const list = GAME_LIST[lang] || GAME_LIST.ar;
     const cards = list.map(g => {
-      const done = [0, 1, 2, 3, 4].filter(t => state.glevels[lang + ':' + g.k + ':' + t]).length;
-      const next = Math.min(4, done);
-      const dots = [0, 1, 2, 3, 4].map(t => `<i class="${t < done ? 'on' : ''}"></i>`).join('');
+      const done = [0,1,2,3,4,5,6,7].filter(t => state.glevels[lang + ':' + g.k + ':' + t]).length;
+      const next = Math.min(7, done);
+      const dots = [0,1,2,3,4,5,6,7].map(t => `<i class="${t < done ? 'on' : ''}"></i>`).join('');
       return `<button class="gamecard${done ? ' played' : ''}" data-go="#/play/${lang}/${g.k}/${next}">
         <span class="gc-ico">${g.icon}</span>
         <span class="gc-name">${g.name}</span>
         <span class="gc-skill">${g.skill}</span>
         <span class="gc-dots">${dots}</span></button>`;
     }).join('');
-    const total = list.length * 5;
+    const total = list.length * 8;
     const done = Object.keys(state.glevels).filter(x => x.indexOf(lang + ':') === 0).length;
     const note = lang === 'ar'
-      ? `${arDigits(list.length)} ألعاب، ${arDigits(total)} مستوى، و٦ طرق لعب مختلفة`
-      : `${list.length} games, ${total} levels, 6 different ways to play`;
+      ? `${arDigits(list.length)} ألعاب، ${arDigits(total)} مستوى، و٩ طرق لعب مختلفة`
+      : `${list.length} games, ${total} levels, 9 different ways to play`;
     return `<div class="shell">${topbar()}${secHead(lang === 'ar' ? 'ألعاب عربي' : 'Games English', lang === 'ar' ? '🎯' : '🎲', '#/')}
       <p class="note" style="margin-bottom:10px">${note}</p>
       <div class="games-list${lang === 'ar' ? '' : ' ltr'}">${cards}</div>
@@ -1487,6 +1510,8 @@ const SECTIONS = [
     if (L.kind === 'order') { startOrder(L); return; }
     if (L.kind === 'fish' || L.kind === 'balloon') { startMoving(L); return; }
     if (L.kind === 'match') { startMatch(L); return; }
+    if (L.kind === 'odd') { startOdd(L); return; }
+    if (L.kind === 'pattern') { startPattern(L); return; }
     game = { kind: 'quiz', level: L, i: 0, total: 5, right: 0, locked: false };
     renderQuiz();
     say(game.current.speak, { lang: game.current.lang });
@@ -1494,18 +1519,34 @@ const SECTIONS = [
 
   /* ---------- صيد الحروف + بالونة الحروف: أهداف بتتحرك ---------- */
   const MV_HUES = [352, 212, 132, 40, 278, 18, 168];
+  const LETTER_FAMS = ['بتث', 'جحخ', 'دذرز', 'سشصض', 'عغ', 'فق', 'كلمن', 'هوي', 'أإآ'];
+  /* صيد/بالونات: عدد الأهداف وسرعتها بيزيدوا مع المستوى، ومن مستوى ٧ الحروف المشابهة تبقى هي المشتّتة */
+  function movingQuestion(L) {
+    const it = LETTERS[rnd(LETTERS.length)];
+    const n = L.tier < 2 ? 3 : L.tier < 4 ? 4 : 5;
+    let keys = [it.l];
+    if (L.tier >= 6) {
+      const fam = LETTER_FAMS.find(f => f.indexOf(it.l) >= 0);
+      const near = fam ? fam.split('').filter(c => c !== it.l) : [];
+      keys = keys.concat(shuffle(near).slice(0, n - 1));
+    }
+    const pool = shuffle(LETTERS.filter(x => keys.indexOf(x.l) < 0));
+    while (keys.length < n) keys.push(pool.pop().l);
+    return { q: `فين ${it.name}؟`, speak: `فين ${it.name}؟`, keys, answer: it.l };
+  }
   function startMoving(L) {
     game = { kind: L.kind, level: L, round: 0, total: 5, locked: false };
     movingRound();
   }
   function movingRound() {
     const L = game.level;
-    const q = makeQ(L);
+    const mv = L.lang === 'ar' ? movingQuestion(L) : null;
+    const q = mv || makeQ(L);
     game.answer = q.answer;
-    const keys = shuffle(q.opts.map(o => o.key));
+    const keys = shuffle(mv ? mv.keys : q.opts.map(o => o.key));
     const n = keys.length;
     const base = L.kind === 'fish' ? 12 : 14;
-    const dur = Math.max(6.5, base - L.tier * 1.2);
+    const dur = Math.max(4.8, base - L.tier * 0.9);
     const items = keys.map((k, i) => {
       const delay = -((dur / n) * i) - rnd(2);
       return `<button class="mv ${L.kind}" data-k="${k}" style="--i:${i};--n:${n};--dur:${dur}s;--delay:${delay}s;--h:${MV_HUES[i % MV_HUES.length]}">
@@ -1598,6 +1639,98 @@ const SECTIONS = [
     }
   }
 
+  /* ---------- مين الغريب؟ (تمييز) ---------- */
+  function startOdd(L) {
+    game = { kind: 'odd', level: L, round: 0, total: 5, locked: false };
+    oddRound();
+  }
+  function oddRound() {
+    const L = game.level, t = L.tier;
+    const useShapes = t >= 4;
+    const pool = useShapes ? SHAPES : COLORS;
+    const right = pool[rnd(pool.length)];
+    const other = pickN(pool, 1, right)[0];
+    const count = t < 3 ? 4 : t < 6 ? 6 : 8;
+    const items = [];
+    for (let i = 0; i < count - 1; i++) items.push({ o: right, odd: false });
+    items.push({ o: other, odd: true });
+    const cell = o => useShapes
+      ? `<span class="mk-shape">${shapeSvg(o.id, '#4C8DFF')}</span>`
+      : `<span class="mk-dot" style="background:${o.hex}"></span>`;
+    const btns = shuffle(items).map(it => `<button class="odd-item" data-odd="${it.odd ? 1 : 0}">${cell(it.o)}</button>`).join('');
+    const cols = count === 4 ? 2 : count === 6 ? 3 : 4;
+    const dots = Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.round ? 1 : .3}">⭐</span>`).join('');
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">مين اللي مش زي الباقي؟</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="odd-grid" style="grid-template-columns:repeat(${cols},1fr)">${btns}</div>
+      <div class="game-foot">${dots}</div>`));
+    layer.querySelectorAll('.odd-item').forEach(b => b.addEventListener('click', () => oddTap(b)));
+  }
+  function oddTap(btn) {
+    if (!game || game.locked) return;
+    if (btn.dataset.odd === '1') {
+      btn.classList.add('ok');
+      sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+      game.locked = true; game.round++;
+      later(() => {
+        if (!game) return;
+        game.locked = false;
+        if (game.round >= game.total) finishLevel();
+        else oddRound();
+      }, 900);
+    } else {
+      btn.classList.add('no'); sfx.bad();
+      setTimeout(() => btn.classList.remove('no'), 420);
+    }
+  }
+
+  /* ---------- كمّل النمط (تسلسل) ---------- */
+  function startPattern(L) {
+    game = { kind: 'pattern', level: L, round: 0, total: 4, locked: false };
+    patternRound();
+  }
+  function patternRound() {
+    const L = game.level, t = L.tier;
+    const useShapes = t >= 3;
+    const pool = useShapes ? SHAPES : COLORS;
+    const a = pool[rnd(pool.length)];
+    const b = pickN(pool, 1, a)[0];
+    let seq, answer, rule;
+    if (t < 2) { seq = [a, b, a, b]; answer = a; rule = 'AB'; }
+    else if (t < 5) { seq = [a, a, b, a, a]; answer = b; rule = 'AAB'; }
+    else { const c = pickN(pool, 1, a).filter(x => x !== b)[0]; seq = [a, b, c, a, b]; answer = c; rule = 'ABC'; }
+    const opts = shuffle([answer].concat(pickN(pool, t < 5 ? 1 : 2, answer)));
+    const cell = o => useShapes
+      ? `<span class="mk-shape">${shapeSvg(o.id, '#4C8DFF')}</span>`
+      : `<span class="mk-dot" style="background:${o.hex}"></span>`;
+    const row = seq.map(o => `<span class="pat-cell">${cell(o)}</span>`).join('') + '<span class="pat-cell pat-q">؟</span>';
+    const btns = opts.map((o, i) => `<button class="pat-opt" data-pat="${i}" data-ok="${o === answer ? 1 : 0}">${cell(o)}</button>`).join('');
+    const dots = Array.from({ length: game.total }, (_, i) => `<span style="opacity:${i < game.round ? 1 : .3}">⭐</span>`).join('');
+    const layer = mountGame(gameShell(`
+      <div class="game-top"><div class="game-q">كمّل النمط</div><button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
+      <div class="pat-row" data-rule="${rule}">${row}</div>
+      <div class="pat-opts">${btns}</div>
+      <div class="game-foot">${dots}</div>`));
+    layer.querySelectorAll('.pat-opt').forEach(b => b.addEventListener('click', () => patternTap(b)));
+  }
+  function patternTap(btn) {
+    if (!game || game.locked) return;
+    if (btn.dataset.ok === '1') {
+      btn.classList.add('ok');
+      sfx.good(); starFly(); say(PRAISE[rnd(PRAISE.length)]);
+      game.locked = true; game.round++;
+      later(() => {
+        if (!game) return;
+        game.locked = false;
+        if (game.round >= game.total) finishLevel();
+        else patternRound();
+      }, 900);
+    } else {
+      btn.classList.add('no'); sfx.bad();
+      setTimeout(() => btn.classList.remove('no'), 420);
+    }
+  }
+
   function gameShell(inner) {
     return `<div class="game-layer" data-layer="game"><div class="game-card">${inner}</div></div>`;
   }
@@ -1643,9 +1776,10 @@ const SECTIONS = [
   /* ذاكرة: ٤ أزواج */
   function startMemory(L) {
     const pool = L.lang === 'ar' ? LETTERS.slice(0, 12) : EN_LETTERS.slice(0, 12);
-    const picked = shuffle(pool).slice(0, 4);
+    const pairs = L.tier < 2 ? 4 : L.tier < 5 ? 5 : 6;
+    const picked = shuffle(pool).slice(0, pairs);
     const cards = shuffle(picked.concat(picked).map((it, i) => ({ it, id: i })));
-    game = { kind: 'memory', level: L, cards, open: [], matched: 0, moves: 0, locked: false };
+    game = { kind: 'memory', level: L, cards, pairs, open: [], matched: 0, moves: 0, locked: false };
     renderMemory();
   }
   function renderMemory() {
@@ -1678,7 +1812,7 @@ const SECTIONS = [
         sfx.good(); starFly();
         say(PRAISE[rnd(PRAISE.length)]);
         later(() => {
-          if (game.matched >= 4) finishLevel();
+          if (game.matched >= game.pairs) finishLevel();
           else renderMemory();
         }, 500);
       } else {
@@ -1694,10 +1828,12 @@ const SECTIONS = [
     nextOrderRound();
   }
   function nextOrderRound() {
+    const t = game.level.tier;
     const start = rnd(20);
-    const len = game.level.tier > 2 ? 5 : 4;
+    const len = t < 2 ? 4 : t < 4 ? 5 : 6;
     const items = [];
     for (let k = 0; k < len; k++) items.push(start + k + 1);
+    if (t >= 6) items.reverse();
     game.seq = items;
     game.placed = [];
     game.pool = shuffle(items.slice());
@@ -1710,7 +1846,7 @@ const SECTIONS = [
       .map(n => `<button class="ord-chip" data-ord="${n}">${n}</button>`).join('');
     const placed = game.placed.map(n => `<span class="ord-chip placed">${n}</span>`).join('');
     const layer = mountGame(gameShell(`
-      <div class="game-top"><div class="game-q">${lang === 'ar' ? 'رتّب الأرقام من الصغير للكبير' : 'Put the numbers in order'}</div>
+      <div class="game-top"><div class="game-q">${lang === 'ar' ? (game.level.tier >= 6 ? 'رتّب الأرقام من الكبير للصغير' : 'رتّب الأرقام من الصغير للكبير') : 'Put the numbers in order'}</div>
       <button class="game-close" data-act="close-game" aria-label="قفل">✕</button></div>
       <div class="ord-row">${placed || '<span class="ord-empty">…</span>'}</div>
       <div class="ord-pool">${pool}</div>
